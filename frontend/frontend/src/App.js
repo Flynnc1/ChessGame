@@ -1,25 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React, { useState, useEffect } from "react";
+import ChessBoard from "./components/chessBoard";
+import GameInfo from "./components/GameInfo";
+import { makeMove, getStatus } from "./Api"; 
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+
+const App = () => {
+    const [gameStatus, setGameStatus] = useState({ turn: "white", status: "" });
+
+    useEffect(() => {
+        const fetchInitialStatus = async () => {
+            const status = await getStatus();
+            setGameStatus(status);
+        };
+        fetchInitialStatus();
+    }, []);
+
+    return (
+        <div>
+            <h1>Chess Game</h1>
+            <GameInfo turn={gameStatus.turn} status={gameStatus.status} />
+            <ChessBoard />
+        </div>
+    );
+};
 
 export default App;
