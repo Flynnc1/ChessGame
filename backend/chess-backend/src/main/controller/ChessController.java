@@ -1,16 +1,30 @@
+package com.chessgame.controller;
+
+import com.chessgame.model.GameState;
+import com.chessgame.model.Move;
+import com.chessgame.service.ChessService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
 @RestController
 @RequestMapping("/api/chess")
 public class ChessController {
+
     @Autowired
     private ChessService chessService;
 
-    @PostMapping("/move")
-    public ResponseEntity<?> makeMove(@RequestBody MoveRequest moveRequest) {
-        // Validate and make move, return new game state
+    // Endpoint to get the current game state
+    @GetMapping("/status")
+    public ResponseEntity<GameState> getStatus() {
+        GameState gameState = chessService.getGameState();
+        return ResponseEntity.ok(gameState);
     }
 
-    @GetMapping("/status")
-    public ResponseEntity<?> getStatus() {
-        // Return game status, like who's turn it is, etc.
+    // Endpoint to make a move
+    @PostMapping("/move")
+    public ResponseEntity<GameState> makeMove(@RequestBody Move move) {
+        GameState gameState = chessService.makeMove(move);
+        return ResponseEntity.ok(gameState);
     }
 }

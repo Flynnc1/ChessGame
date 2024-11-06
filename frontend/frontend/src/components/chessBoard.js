@@ -1,26 +1,27 @@
 // src/components/ChessBoard.js
 import React, { useState, useEffect } from "react";
 import { Chessboard } from "react-chessboard";
-import { makeMove, getStatus } from "../Api"; 
-
+import { makeMove, getStatus } from "../Api";
 
 const ChessBoard = () => {
     const [gameState, setGameState] = useState({
-        board: [], // Placeholder for board state
+        board: "start", // Default to starting position to test rendering
         turn: "white",
         status: "",
     });
 
     useEffect(() => {
+        console.log("ChessBoard component mounted");
         fetchGameStatus();
     }, []);
 
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
+            console.log("Fetched game status:", status);
             setGameState(status);
         } catch (error) {
-            console.error("Failed to fetch game status.");
+            console.error("Failed to fetch game status", error);
         }
     };
 
@@ -28,9 +29,10 @@ const ChessBoard = () => {
         const move = { source: sourceSquare, target: targetSquare };
         try {
             const newGameState = await makeMove(move);
+            console.log("New game state after move:", newGameState);
             setGameState(newGameState);
         } catch (error) {
-            console.error("Invalid move");
+            console.error("Invalid move", error);
         }
     };
 
