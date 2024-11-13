@@ -1,24 +1,16 @@
-// src/components/ChessBoard.js
-import React, { useState, useEffect } from "react";
+//componenets/ChessBoard.js
+import React, { useEffect } from "react";
 import { Chessboard } from "react-chessboard";
 import { makeMove, getStatus } from "../Api";
 
-const ChessBoard = () => {
-    const [gameState, setGameState] = useState({
-        board: "start", // Default to starting position to test rendering
-        turn: "white",
-        status: "",
-    });
-
+const ChessBoard = ({ gameState, setGameState }) => {
     useEffect(() => {
-        console.log("ChessBoard component mounted");
         fetchGameStatus();
     }, []);
 
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
-            console.log("Fetched game status:", status);
             setGameState(status);
         } catch (error) {
             console.error("Failed to fetch game status", error);
@@ -29,7 +21,6 @@ const ChessBoard = () => {
         const move = { source: sourceSquare, target: targetSquare };
         try {
             const newGameState = await makeMove(move);
-            console.log("New game state after move:", newGameState);
             setGameState(newGameState);
         } catch (error) {
             console.error("Invalid move", error);
@@ -37,17 +28,30 @@ const ChessBoard = () => {
     };
 
     return (
-        <div>
-            <Chessboard
-                position={gameState.board}
-                onPieceDrop={(source, target) => onDrop(source, target)}
-            />
+        <div style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center", // Center elements in this container
+            width: "auto" // Avoid stretching to full width
+        }}>
+            <div style={{
+                width: "100%",
+                height: "100%",
+                margin: "-30% 0 0 -130%" // Move the chessboard to the left ;; TOP BOTTOM RIGHT LEFT
+            }}>
+                <Chessboard
+                    position={gameState.board}
+                    onPieceDrop={(source, target) => onDrop(source, target)}
+                    boardWidth={400}
+                />
+            </div>
             <div>
                 <p>Turn: {gameState.turn}</p>
                 <p>Status: {gameState.status}</p>
             </div>
         </div>
     );
+    
 };
 
 export default ChessBoard;
