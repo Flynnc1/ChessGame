@@ -1,24 +1,15 @@
-// src/components/ChessBoard.js
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { Chessboard } from "react-chessboard";
 import { makeMove, getStatus } from "../Api";
 
-const ChessBoard = () => {
-    const [gameState, setGameState] = useState({
-        board: "start", // Default to starting position to test rendering
-        turn: "white",
-        status: "",
-    });
-
+const ChessBoard = ({ gameState, setGameState }) => {
     useEffect(() => {
-        console.log("ChessBoard component mounted");
         fetchGameStatus();
     }, []);
 
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
-            console.log("Fetched game status:", status);
             setGameState(status);
         } catch (error) {
             console.error("Failed to fetch game status", error);
@@ -29,7 +20,6 @@ const ChessBoard = () => {
         const move = { source: sourceSquare, target: targetSquare };
         try {
             const newGameState = await makeMove(move);
-            console.log("New game state after move:", newGameState);
             setGameState(newGameState);
         } catch (error) {
             console.error("Invalid move", error);
@@ -37,11 +27,14 @@ const ChessBoard = () => {
     };
 
     return (
-        <div>
-            <Chessboard
-                position={gameState.board}
-                onPieceDrop={(source, target) => onDrop(source, target)}
-            />
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", width: "100%" }}>
+            <div style={{ width: "400px", height: "400px" }}>
+                <Chessboard
+                    position={gameState.board}
+                    onPieceDrop={(source, target) => onDrop(source, target)}
+                    boardWidth={400}
+                />
+            </div>
             <div>
                 <p>Turn: {gameState.turn}</p>
                 <p>Status: {gameState.status}</p>
