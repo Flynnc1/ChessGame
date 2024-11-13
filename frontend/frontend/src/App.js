@@ -1,3 +1,4 @@
+//App.js
 import React, { useState, useEffect } from "react";
 import ChessBoard from "./components/ChessBoard";
 import { getStatus } from "./Api";
@@ -23,11 +24,18 @@ const App = () => {
     };
 
     return (
-        <div style={{ display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "100vh", width: "100vw" }}>
+        <div style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "left", // Center aligns both horizontally and vertically
+            height: "100vh",
+            textAlign: "left" // Ensure the text is centered
+        }}>
             <h1>Chess Game</h1>
             <ChessBoard gameState={gameState} setGameState={setGameState} />
         </div>
     );
+    
 };
 
 export default App;
