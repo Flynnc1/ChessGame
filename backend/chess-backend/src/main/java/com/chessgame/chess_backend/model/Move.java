@@ -1,4 +1,4 @@
-package com.chessgame.model;
+package com.chessgame.chess_backend.model;
 
 public class Move {
     private String source; // e.g., "e2"

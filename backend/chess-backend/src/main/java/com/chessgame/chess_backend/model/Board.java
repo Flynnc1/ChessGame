@@ -1,4 +1,4 @@
-package com.chessgame.model;
+package com.chessgame.chess_backend.model;
 
 import java.util.ArrayList;
 import java.util.List;

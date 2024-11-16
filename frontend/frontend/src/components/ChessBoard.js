@@ -11,6 +11,7 @@ const ChessBoard = ({ gameState, setGameState }) => {
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
+            console.log("Fetched game status:", status);  // Log status data to the console
             setGameState(status);
         } catch (error) {
             console.error("Failed to fetch game status", error);
@@ -19,6 +20,7 @@ const ChessBoard = ({ gameState, setGameState }) => {
 
     const onDrop = async (sourceSquare, targetSquare) => {
         const move = { source: sourceSquare, target: targetSquare };
+        console.log("Move made: ", move);  // Log the move to the console
         try {
             const newGameState = await makeMove(move);
             setGameState(newGameState);
@@ -40,7 +42,7 @@ const ChessBoard = ({ gameState, setGameState }) => {
                 margin: "-30% 0 0 -130%" // Move the chessboard to the left ;; TOP BOTTOM RIGHT LEFT
             }}>
                 <Chessboard
-                    position={gameState.board}
+                    position={gameState.fen}
                     onPieceDrop={(source, target) => onDrop(source, target)}
                     boardWidth={400}
                 />
