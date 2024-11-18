@@ -6,23 +6,43 @@ import java.io.*;
 @Service
 public class StockfishService {
 
+    private String stockfishPath;
     private Process stockfish;
     private BufferedWriter writer;
     private BufferedReader reader;
 
-
     // Constructor which initiates Stockfish
     public StockfishService() throws IOException {
-        String resourcePath = "../../resources/stockfish/stockfish-windows-x86-64-avx2.exe";
-        String path = getClass().getClassLoader().getResource(resourcePath) != null ?
-                getClass().getClassLoader().getResource(resourcePath).getPath() : null;
-        if (path == null) {
-            throw new FileNotFoundException("Stockfish executable not found at " + resourcePath);
+        try {
+            // Use ClassLoader to access the "resources" directory
+            String resourcePath = getClass().getClassLoader().getResource(
+                    "stockfish/stockfish-windows-x86-64-avx2.exe").getPath();
+            File stockfishFile = new File(resourcePath);
+
+            if (!stockfishFile.exists()) {
+                throw new IOException("Stockfish executable not found at: " + resourcePath);
+            }
+
+            stockfishPath = stockfishFile.getAbsolutePath();
+            System.out.println("Stockfish Path: " + stockfishPath);
+            runStockfish();
+
+            writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
+            reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
+            sendCommand("uci");
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load Stockfish executable.", e);
         }
-        stockfish = new ProcessBuilder(path).start();
-        writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
-        reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
-        sendCommand("uci");
+    }
+
+    public void runStockfish() {
+        try {
+            stockfish = new ProcessBuilder(stockfishPath).start();
+            System.out.println("Stockfish process started.");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     // Helper method to send a command to Stockfish
@@ -48,6 +68,7 @@ public class StockfishService {
         return false;
     }
 
+    // Close Stockfish application
     public void close() throws IOException {
         sendCommand("quit"); // Tell Stockfish to terminate
         stockfish.destroy(); // Forcefully close if needed
