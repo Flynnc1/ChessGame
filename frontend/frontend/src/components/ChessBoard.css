@@ -1,0 +1,12 @@
+/* ChessBoard.css */
+.chessboard-container {
+    display: flex;
+}
+
+.chessboard-wrapper {
+    width: 100%; /* Matches the chessboard width specified in the component */
+    height: 100%; /* Matches the chessboard height */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}

@@ -13,8 +13,12 @@ public class StockfishService {
 
     // Constructor which initiates Stockfish
     public StockfishService() throws IOException {
-        String path = getClass().getClassLoader().getResource(
-                "stockfish/stockfish-windows-x86-64-avx2.exe").getPath();
+        String resourcePath = "../../resources/stockfish/stockfish-windows-x86-64-avx2.exe";
+        String path = getClass().getClassLoader().getResource(resourcePath) != null ?
+                getClass().getClassLoader().getResource(resourcePath).getPath() : null;
+        if (path == null) {
+            throw new FileNotFoundException("Stockfish executable not found at " + resourcePath);
+        }
         stockfish = new ProcessBuilder(path).start();
         writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
         reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));

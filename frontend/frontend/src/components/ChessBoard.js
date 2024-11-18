@@ -1,7 +1,7 @@
-//componenets/ChessBoard.js
 import React, { useEffect } from "react";
 import { Chessboard } from "react-chessboard";
 import { makeMove, getStatus } from "../Api";
+import './ChessBoard.css'; // Import the CSS file
 
 const ChessBoard = ({ gameState, setGameState }) => {
     useEffect(() => {
@@ -11,7 +11,6 @@ const ChessBoard = ({ gameState, setGameState }) => {
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
-            console.log("Fetched game status:", status);  // Log status data to the console
             setGameState(status);
         } catch (error) {
             console.error("Failed to fetch game status", error);
@@ -29,31 +28,24 @@ const ChessBoard = ({ gameState, setGameState }) => {
         }
     };
 
+
+    const pieceStyle = {
+        width: '800px', // Adjusts the piece size to fit within each square
+        height: '800px'
+    };
+
     return (
-        <div style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center", // Center elements in this container
-            width: "auto" // Avoid stretching to full width
-        }}>
-            <div style={{
-                width: "100%",
-                height: "100%",
-                margin: "-30% 0 0 -130%" // Move the chessboard to the left ;; TOP BOTTOM RIGHT LEFT
-            }}>
+        <div className="chessboard-container">
+            <div className="chessboard-wrapper">
                 <Chessboard
                     position={gameState.fen}
                     onPieceDrop={(source, target) => onDrop(source, target)}
-                    boardWidth={400}
+                    boardWidth={560} // Adjust the board width to match the container size
+                    pieceStyle={pieceStyle} // Apply the piece style
                 />
-            </div>
-            <div>
-                <p>Turn: {gameState.turn}</p>
-                <p>Status: {gameState.status}</p>
             </div>
         </div>
     );
-    
 };
 
 export default ChessBoard;
