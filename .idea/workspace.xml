@@ -5,15 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/controller/ChessController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/model/Board.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/model/GameState.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/model/Move.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/service/ChessService.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,9 +16,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="2owHSZtxAc03oazmyYw6elnqFYT" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -70,7 +63,8 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1731773718938</updated>
-      <workItem from="1731773720457" duration="13763000" />
+      <workItem from="1731773720457" duration="14536000" />
+      <workItem from="1731950458746" duration="1634000" />
     </task>
     <servers />
   </component>
