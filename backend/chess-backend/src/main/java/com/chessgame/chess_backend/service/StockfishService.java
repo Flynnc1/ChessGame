@@ -2,39 +2,35 @@ package com.chessgame.chess_backend.service;
 
 import org.springframework.stereotype.Service;
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class StockfishService {
-
-    private String stockfishPath;
     private Process stockfish;
     private BufferedWriter writer;
     private BufferedReader reader;
+    private String stockfishPath = "stockfish/stockfish-windows-x86-64-avx2.exe";
 
     // Constructor which initiates Stockfish
     public StockfishService() throws IOException {
-        try {
-            // Use ClassLoader to access the "resources" directory
-            String resourcePath = getClass().getClassLoader().getResource(
-                    "stockfish/stockfish-windows-x86-64-avx2.exe").getPath();
-            File stockfishFile = new File(resourcePath);
+        // Load the Stockfish executable from the classpath
+        String path = getClass()
+                        .getClassLoader()
+                        .getResource("stockfish/stockfish-windows-x86-64-avx2.exe")
+                        .getPath();
 
-            if (!stockfishFile.exists()) {
-                throw new IOException("Stockfish executable not found at: " + resourcePath);
-            }
+        // Decode the URL-encoded path (handles spaces and special characters)
+        path = java.net.URLDecoder.decode(path, StandardCharsets.UTF_8);
 
-            stockfishPath = stockfishFile.getAbsolutePath();
-            System.out.println("Stockfish Path: " + stockfishPath);
-            runStockfish();
+        // Initialize the Stockfish process
+        stockfish = new ProcessBuilder(path).start();
+        writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
+        reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
 
-            writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
-            reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
-            sendCommand("uci");
-
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to load Stockfish executable.", e);
-        }
+        // Send the "uci" command to initialize Stockfish
+        sendCommand("uci");
     }
+
 
     public void runStockfish() {
         try {
