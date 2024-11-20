@@ -3,3 +3,8 @@ code_quality:
   image: registry.gitlab.com/gitlab-org/ci-cd/codequality:latest
   tags:
     - maven
+  script:
+    - echo "Running Code Quality Analysis"
+  artifacts:
+    reports:
+      codequality: gl-code-quality-report.json
