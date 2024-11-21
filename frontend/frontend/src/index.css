@@ -10,10 +10,6 @@ h1 {
   color: #333;
 }
 
-div {
-  margin: 20px;
-}
-
 #root {
   display: flex;
   flex-direction: column;

@@ -31,16 +31,6 @@ public class StockfishService {
         sendCommand("uci");
     }
 
-
-    public void runStockfish() {
-        try {
-            stockfish = new ProcessBuilder(stockfishPath).start();
-            System.out.println("Stockfish process started.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
     // Helper method to send a command to Stockfish
     private void sendCommand(String command) throws IOException {
         writer.write(command + "\n");
