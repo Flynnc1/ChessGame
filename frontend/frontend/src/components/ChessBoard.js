@@ -28,20 +28,13 @@ const ChessBoard = ({ gameState, setGameState }) => {
         }
     };
 
-
-    const pieceStyle = {
-        width: '800px', // Adjusts the piece size to fit within each square
-        height: '800px'
-    };
-
     return (
         <div className="chessboard-container">
             <div className="chessboard-wrapper">
                 <Chessboard
                     position={gameState.fen}
                     onPieceDrop={(source, target) => onDrop(source, target)}
-                    boardWidth={560} // Adjust the board width to match the container size
-                    pieceStyle={pieceStyle} // Apply the piece style
+                    boardWidth={600} // Adjust the board width to match the container size
                 />
             </div>
         </div>
