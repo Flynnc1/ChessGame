@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.io.IOException;
+
 @RestController
 @RequestMapping("/api/chess")
 public class ChessController {
@@ -34,7 +36,7 @@ public class ChessController {
 
     // Endpoint to make a move
     @PostMapping("/move")
-    public ResponseEntity<GameState> makeMove(@RequestBody Move move) {
+    public ResponseEntity<GameState> makeMove(@RequestBody Move move) throws IOException {
         String moveToMake = move.getSource() + move.getTarget();
         System.out.println("Received move: " + moveToMake);
 

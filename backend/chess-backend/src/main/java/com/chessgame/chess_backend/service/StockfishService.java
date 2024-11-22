@@ -27,8 +27,10 @@ public class StockfishService {
         writer = new BufferedWriter(new OutputStreamWriter(stockfish.getOutputStream()));
         reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
 
-        // Send the "uci" command to initialize Stockfish
         sendCommand("uci");
+        String output = getOutput();
+        //System.out.println("Stockfish Output: \n" + output);
+
     }
 
     // Helper method to send a command to Stockfish
@@ -37,18 +39,38 @@ public class StockfishService {
         writer.flush();
     }
 
-    // Send a FEN string and a move to Stockfish for validation
-    public boolean isValidMove(String fen, String move) throws IOException {
-        writer.write("position fen " + fen + "\n");
-        writer.write("go move " + move + "\n");
-        writer.flush();
+    public String getOutput() throws IOException {
 
-        // Read the response from Stockfish
+        StringBuilder output = new StringBuilder();
         String line;
         while ((line = reader.readLine()) != null) {
-            if (line.startsWith("bestmove")) {
-                String bestMove = line.split(" ")[1];
-                return bestMove.equals(move);
+            output.append(line).append("\n");
+            System.out.println(line);
+            if (line.startsWith("uciok") || line.startsWith("readyok")) {
+                break; // Stockfish should be ready now, you can stop reading
+            }
+            if (line.startsWith("Legal moves:")){
+                output.append(line).append("\n");
+                break;
+            }
+        }
+        return output.toString();
+    }
+
+    public boolean isValidMove(String fen, String move) throws IOException {
+        sendCommand("position fen " + fen);
+        sendCommand("go perft 3");
+        return readMoveLegality(move);
+    }
+
+    // Send a FEN string and a move to Stockfish for validation
+    public boolean readMoveLegality(String move) throws IOException {
+
+        String line;
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+            if (line.contains(move)) {
+                return true;
             }
         }
         return false;
