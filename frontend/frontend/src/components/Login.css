@@ -3,8 +3,10 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #f0f0f0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(135deg, #0a92d6, #c0c0c0);
+    transition: background 0.5s ease-in-out;
 }
 
 .login-form {
@@ -14,38 +16,76 @@
     border-radius: 10px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     width: 300px;
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.login-form input:focus {
+    border-color: #0a92d6;
+    outline: none;
+}
+
+.login-form:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.login-form button {
+    width: 100%;
+    padding: 10px;
+    background-color: #0a92d6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.login-form button:hover {
+    background-color: #086ca1;
 }
 
 .login-form h2 {
     margin-bottom: 20px;
     text-align: center;
+    color: #333;
 }
 
 .form-group {
     margin-bottom: 15px;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-}
-
 .form-group input {
     width: 100%;
-    padding: 8px;
-    box-sizing: border-box;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    transition: border-color 0.3s ease-in-out;
 }
 
-button {
+.form-group input:focus {
+    border-color: #000000;
+}
+
+.form-group button {
     width: 100%;
     padding: 10px;
-    background-color: #007bff;
-    color: white;
+    background-color: #2170c4;
     border: none;
     border-radius: 5px;
+    color: white;
     cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
 }
 
-button:hover {
+.form-group button:hover {
     background-color: #0056b3;
 }
+
