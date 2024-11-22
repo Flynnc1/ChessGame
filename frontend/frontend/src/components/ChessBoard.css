@@ -3,13 +3,10 @@
     display: flex;
     justify-content: center; 
     align-items: center; 
-    /*min-height: 100vh */; 
 }
 
 .chessboard-wrapper {
     display: flex;
     justify-content: center; 
     align-items: center; 
-    width: auto; 
-    height: auto; 
 }
