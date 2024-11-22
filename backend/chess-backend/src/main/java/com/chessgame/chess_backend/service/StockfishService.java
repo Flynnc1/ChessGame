@@ -63,9 +63,24 @@ public class StockfishService {
         return readMoveLegality(move);
     }
 
+    public String enemyMove(String fen) throws IOException {
+        sendCommand("position fen " + fen);
+        sendCommand("go movetime 1000");
+
+        String line;
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+            if (line.startsWith("bestmove")) {
+                String[] parts = line.split(" ");
+                return parts[1]; // Return the best move
+            }
+        }
+        return null;
+
+    }
+
     // Send a FEN string and a move to Stockfish for validation
     public boolean readMoveLegality(String move) throws IOException {
-
         String line;
         while ((line = reader.readLine()) != null) {
             System.out.println(line);

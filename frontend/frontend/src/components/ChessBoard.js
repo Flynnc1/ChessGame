@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Chessboard } from "react-chessboard";
-import { makeMove, getStatus } from "../Api";
+import { makeMove, enemyMove, getStatus } from "../Api";
 import './ChessBoard.css'; // Import the CSS file
 
 const ChessBoard = ({ gameState, setGameState }) => {
@@ -21,8 +21,17 @@ const ChessBoard = ({ gameState, setGameState }) => {
         const move = { source: sourceSquare, target: targetSquare };
         console.log("Move made: ", move);  // Log the move to the console
         try {
-            const newGameState = await makeMove(move);
-            setGameState(newGameState);
+            const playerGameState = await makeMove(move);
+            setGameState(playerGameState);
+
+            setTimeout(async () => {
+            try {
+                const enemyGameState = await enemyMove(); 
+                setGameState(enemyGameState);
+            } catch (error) {
+                console.error("Error fetching AI move", error);
+            }
+        }, 1000); // Wait for 1 second
         } catch (error) {
             console.error("Invalid move", error);
         }
