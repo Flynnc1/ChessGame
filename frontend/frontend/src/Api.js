@@ -13,6 +13,16 @@ export const makeMove = async (move) => {
     }
 };
 
+export const enemyMove = async () => {
+    try {
+        const response = await axios.post(`${API_URL}/ai_move`);
+        return response.data;
+    } catch (error) {
+        console.error("Error making enemy move:", error);
+        throw error;
+    }
+}
+
 export const getStatus = async () => {
     try {
         const response = await axios.get(`${API_URL}/status`);

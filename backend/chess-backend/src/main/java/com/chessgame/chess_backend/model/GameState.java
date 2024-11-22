@@ -9,8 +9,8 @@ public class GameState {
 
     public GameState() {
         this.fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
-        this.turn = "white";      // White starts first
-        this.status = "Game started";
+        this.turn = "White";      // White starts first
+        this.status = "Game Started";
     }
 
     // Getters and Setters
@@ -35,6 +35,8 @@ public class GameState {
     public String getTurn() {
         return turn;
     }
+
+    public void setTurn() {this.turn = turn;}
 
     public String getStatus() {
         return status;

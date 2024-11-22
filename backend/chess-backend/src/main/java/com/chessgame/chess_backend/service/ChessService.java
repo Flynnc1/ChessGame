@@ -1,7 +1,7 @@
 package com.chessgame.chess_backend.service;
 
 import com.chessgame.chess_backend.model.GameState;
-import com.chessgame.chess_backend.service.StockfishService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.io.*;
 
@@ -12,12 +12,13 @@ public class ChessService {
     private StockfishService stockfishService;
 
     // Constructor
-    public ChessService() throws IOException {
+    @Autowired
+    public ChessService(StockfishService stockfishService) throws IOException {
         gameState = new GameState();
-        stockfishService = new StockfishService();
+        this.stockfishService = stockfishService;
     }
 
-    public String makeMove(String move, String currentFen) {
+    public String makeMove(String move, String currentFen) throws IOException {
 
         // TODO: Update board/fen with colors, turns, passant etc
         String[] parts = currentFen.split(" ");
@@ -27,13 +28,16 @@ public class ChessService {
         String enPassant = parts[3];
         int halfmoveClock = Integer.parseInt(parts[4]);
 
-        //Move Logic Check
-
         board = updateBoard(board, move);
         String updatedFen = String.join(" ", board, activeColour, castlingRights, enPassant,
                 String.valueOf(halfmoveClock));
-
         updatedFen = switchTurn(updatedFen);
+
+        if(!stockfishService.isValidMove(currentFen, move))
+        {
+            updatedFen = currentFen;
+        }
+
         gameState.setFen(updatedFen);
         return updatedFen;
     }
@@ -102,7 +106,6 @@ public class ChessService {
 
     // Switch the current player
     private String switchTurn(String fen) {
-        System.out.println(fen);
         String[] parts = fen.split(" ");
 
         String activeColor = parts[1];
@@ -114,6 +117,7 @@ public class ChessService {
             parts[1] = "w";  // It's white's turn
         }
 
+        System.out.println(fen);
         return String.join(" ", parts);
     }
 
