@@ -36,7 +36,7 @@ public class GameState {
         return turn;
     }
 
-    public void setTurn() {this.turn = turn;}
+    public void setTurn(String turn) {this.turn = turn;}
 
     public String getStatus() {
         return status;

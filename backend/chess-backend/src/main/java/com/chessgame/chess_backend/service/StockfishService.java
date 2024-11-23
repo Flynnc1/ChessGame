@@ -28,7 +28,6 @@ public class StockfishService {
         reader = new BufferedReader(new InputStreamReader(stockfish.getInputStream()));
 
         sendCommand("uci");
-        String output = getOutput();
         //System.out.println("Stockfish Output: \n" + output);
 
     }
@@ -64,28 +63,52 @@ public class StockfishService {
     }
 
     public String enemyMove(String fen) throws IOException {
+        System.out.println("Hey its me goku is that all you got freiza\n");
         sendCommand("position fen " + fen);
         sendCommand("go movetime 1000");
 
         String line;
         while ((line = reader.readLine()) != null) {
-            System.out.println(line);
+            //System.out.println(line);
             if (line.startsWith("bestmove")) {
                 String[] parts = line.split(" ");
                 return parts[1]; // Return the best move
             }
         }
         return null;
+    }
 
+    public boolean checkmateVerification(String fen) throws IOException {
+
+        sendCommand("position fen " + fen);
+        sendCommand("go movetime 1000");
+
+        String line;
+        while ((line = reader.readLine()) != null) {
+            System.out.println(line);
+            if (line.contains("bestmove (none)")) {
+                System.out.println("YAY WE DID IT");
+                return true;
+            }
+        }
+        return false;
     }
 
     // Send a FEN string and a move to Stockfish for validation
     public boolean readMoveLegality(String move) throws IOException {
         String line;
+        int nodeOccurance = 0;
         while ((line = reader.readLine()) != null) {
             System.out.println(line);
             if (line.contains(move)) {
+                System.out.println("YATA I DID IT JAPANESE\n");
                 return true;
+            }
+            if (line.contains("Nodes searched:")) {
+                nodeOccurance++;
+                if(nodeOccurance == 2){
+                    return false;
+                }
             }
         }
         return false;

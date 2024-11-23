@@ -35,6 +35,7 @@ public class ChessService {
 
         if(!stockfishService.isValidMove(currentFen, move))
         {
+            System.out.println("IM HERE HELLO GUYS");
             updatedFen = currentFen;
         }
 
