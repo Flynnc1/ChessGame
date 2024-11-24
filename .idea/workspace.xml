@@ -6,10 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/model/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/model/GameState.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/ChessService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/ChessService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +26,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "checkmate-errorCleanup",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "D:/chessgame",
     "node.js.detected.package.eslint": "true",
@@ -70,7 +66,8 @@
       <workItem from="1731950458746" duration="1634000" />
       <workItem from="1732224392991" duration="50000" />
       <workItem from="1732296413702" duration="13216000" />
-      <workItem from="1732397522828" duration="4327000" />
+      <workItem from="1732397522828" duration="4848000" />
+      <workItem from="1732480378415" duration="1040000" />
     </task>
     <servers />
   </component>
