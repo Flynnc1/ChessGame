@@ -9,6 +9,42 @@
     transition: background 0.5s ease-in-out;
 }
 
+.forgot-password {
+    display: block;
+    margin: 10px 0;
+    text-align: center;
+    color: #0a92d6;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease-in-out;
+}
+
+.forgot-password:hover {
+    color: #086ca1;
+}
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+}
+
+.register-bar button {
+    position: relative;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.register-bar {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.register-bar button:hover {
+    background-color: #a10840;
+}
+
 .login-form {
     background-color: white;
     padding: 20px;
@@ -54,6 +90,12 @@
 
 .login-form h2 {
     margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.login-form h3 {
+    font-size: 12px;
     text-align: center;
     color: #333;
 }

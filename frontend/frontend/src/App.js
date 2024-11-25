@@ -6,6 +6,7 @@ import './App.css'; // Import the CSS file
 import GameInfo from "./components/GameInfo.js";
 import Login from "./components/Login.js"; // Import the Login component
 import Home from "./components/Home.js"; // Import the Home component
+import ForgotPassword from "./components/ForgotPassword.js";
 
 const App = () => {
     const [gameState, setGameState] = useState({
@@ -14,13 +15,21 @@ const App = () => {
         status: "",
     });
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
+    // Load the login state from localStorage when the component mounts
     useEffect(() => {
-        if (isLoggedIn) {
-            fetchGameStatus();
+        const storedLoginState = localStorage.getItem("isLoggedIn");
+        const storedUsername = localStorage.getItem("username");
+        if (storedLoginState === "true") {
+            setIsLoggedIn(true);
+            setUsername(storedUsername || "");
         }
-    }, [isLoggedIn]);
+    }, []);
 
+    // Function to fetch game status
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus();
@@ -30,10 +39,29 @@ const App = () => {
         }
     };
 
+    useEffect(() => {
+        if (isLoggedIn) {
+            fetchGameStatus();
+        }
+    }, [isLoggedIn]);
+
+    // Handle login
     const handleLogin = (username, password) => {
-        // Implement your login logic here
-        // For now, we'll just set isLoggedIn to true
+        // Save login state to localStorage
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+        setUsername(username);
+        setPassword(password);
         setIsLoggedIn(true);
+    };
+
+    // Handle logout
+    const handleLogout = () => {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("username");
+        setUsername("");
+        setPassword("");
+        setIsLoggedIn(false);
     };
 
     return (
@@ -41,16 +69,19 @@ const App = () => {
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login onLogin={handleLogin} />} />
-                {/* <Route path="/register" element={<div>Register Component</div>} /> Implement and import Register component */}
-                {/* <Route path="/stats" element={<div>Stats Component</div>} /> Implement and import Stats component */}
+                <Route path="/forgot_password" element={<ForgotPassword />} />
                 <Route path="/game" element={isLoggedIn ? (
                     <div className="App">
-                        <header className="App-header">
-                            <h1>Chess Game</h1>
-                        </header>
+                    <header className="App-header">
+                    <h1>Chess Game</h1>
+                    <div className="logout-container">
+                        <div onClick={handleLogout} className="logout-button">Logout</div>
+                    </div>
+                    </header>
                         <GameInfo turn={gameState.turn} status={gameState.status} />
                         <ChessBoard gameState={gameState} setGameState={setGameState} />
                     </div>
+                    
                 ) : (
                     <Login onLogin={handleLogin} />
                 )} />
