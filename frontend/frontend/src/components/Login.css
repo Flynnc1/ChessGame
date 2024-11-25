@@ -22,14 +22,16 @@
 .forgot-password:hover {
     color: #086ca1;
 }
-
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+}
 
 .register-bar button {
     position: relative;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
-    background-color: #ff005d;
     transition: background-color 0.3s ease-in-out;
 }
 

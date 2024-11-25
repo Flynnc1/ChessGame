@@ -7,6 +7,7 @@ const Login = ({ onLogin }) => {
     const navigate = useNavigate();
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -15,12 +16,16 @@ const Login = ({ onLogin }) => {
             onLogin(username, password);
             navigate('/game');
         }
+        else {
+            setErrorMessage('Username and password are required.');
+        }
     };
 
     return (
         <div className="login-container">
             <form className="login-form" onSubmit={handleSubmit}>
                 <h2>Login</h2>
+                {errorMessage && <div className="error-message">{errorMessage}</div>}
                 <div className="form-group">
                     <label htmlFor="username">Username</label>
                     <input
