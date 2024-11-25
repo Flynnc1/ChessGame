@@ -1,19 +1,23 @@
 // src/components/Login.js
-import React from "react";
+import React, { useState } from "react";
 import './Login.css'; // Import the CSS file
 import { useNavigate } from "react-router-dom";
 
-const Login = ({ onLogin, setIsLoggedIn, username, setUsername, password, setPassword, errorMessage, setErrorMessage }) => {
+const Login = ({ onLogin }) => {
     const navigate = useNavigate();
+
+    // Declare state variables for username, password, and error message
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleSubmit = (e) => {
         e.preventDefault();
         if (username && password) {
-            onLogin(username, password);
-            setIsLoggedIn(true);
-            navigate('/game');
+            onLogin(username, password); // Call the onLogin function passed as a prop
+            navigate('/game'); // Navigate to the game route
         } else {
-            setErrorMessage('Username and password are required.');
+            setErrorMessage('Username and password are required.'); // Set the error message
         }
     };
 
@@ -28,7 +32,7 @@ const Login = ({ onLogin, setIsLoggedIn, username, setUsername, password, setPas
                         type="text"
                         id="username"
                         value={username}
-                        onChange={(e) => setUsername(e.target.value)}
+                        onChange={(e) => setUsername(e.target.value)} // Update username state
                         required
                     />
                 </div>
@@ -38,11 +42,11 @@ const Login = ({ onLogin, setIsLoggedIn, username, setUsername, password, setPas
                         type="password"
                         id="password"
                         value={password}
-                        onChange={(e) => setPassword(e.target.value)}
+                        onChange={(e) => setPassword(e.target.value)} // Update password state
                         required
                     />
                 </div>
-                <button type="submit" onClick={handleSubmit}>Login</button>
+                <button type="submit">Login</button>
                 <a href="/forgot_password" className="forgot-password">Forgot Password?</a>
                 <h3> or </h3>
                 <div className="register-bar">
