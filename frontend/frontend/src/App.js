@@ -6,6 +6,7 @@ import './App.css'; // Import the CSS file
 import GameInfo from "./components/GameInfo.js";
 import Login from "./components/Login.js"; // Import the Login component
 import Home from "./components/Home.js"; // Import the Home component
+import ForgotPassword from "./components/ForgotPassword.js";
 
 const App = () => {
     const [gameState, setGameState] = useState({
@@ -43,6 +44,7 @@ const App = () => {
                 <Route path="/login" element={<Login onLogin={handleLogin} />} />
                 {/* <Route path="/register" element={<div>Register Component</div>} /> Implement and import Register component */}
                 {/* <Route path="/stats" element={<div>Stats Component</div>} /> Implement and import Stats component */}
+                <Route path="/forgot_password" element={<ForgotPassword/>} /> 
                 <Route path="/game" element={isLoggedIn ? (
                     <div className="App">
                         <header className="App-header">
