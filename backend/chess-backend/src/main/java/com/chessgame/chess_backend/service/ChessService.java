@@ -4,6 +4,7 @@ import com.chessgame.chess_backend.model.GameState;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.io.*;
+import java.util.Arrays;
 
 @Service
 public class ChessService {
@@ -13,14 +14,14 @@ public class ChessService {
 
     // Constructor
     @Autowired
-    public ChessService(StockfishService stockfishService) throws IOException {
-        gameState = new GameState();
+    public ChessService(StockfishService stockfishService, GameState gameState) throws IOException {
+        this.gameState = gameState;
         this.stockfishService = stockfishService;
     }
 
-    public String makeMove(String move, String currentFen) throws IOException {
+    public void makeMove(String move) throws IOException {
 
-        // TODO: Update board/fen with colors, turns, passant etc
+        String currentFen = gameState.getFen();
         String[] parts = currentFen.split(" ");
         String board = parts[0];
         String activeColour = parts[1];
@@ -35,16 +36,20 @@ public class ChessService {
 
         if(!stockfishService.isValidMove(currentFen, move))
         {
+            System.out.println("IM HERE HELLO GUYS");
             updatedFen = currentFen;
         }
 
         gameState.setFen(updatedFen);
-        return updatedFen;
     }
 
     public String updateBoard(String board, String move) {
         // TODO: Logic to update FEN
         String[] rows = board.split("/");
+
+        if (move == null) {
+            throw new IllegalArgumentException("Move cannot be null");
+        }
 
         // Convert squares (e.g., e2 to row/column)
         int startRow = 8 - Character.getNumericValue(move.charAt(1));
@@ -58,8 +63,16 @@ public class ChessService {
         char[] endRowArray = expandFENRow(rows[endRow]).toCharArray();
 
         char piece = startRowArray[startCol];
-        startRowArray[startCol] = '1'; // Empty the starting square
-        endRowArray[endCol] = piece; // Place the piece on the destination square
+        // If movement is horizontal, we update only one row
+        if (startRow == endRow) {
+            endRowArray[startCol] = '1';
+            endRowArray[endCol] = piece;
+        }
+        // If the move is not horizontal, we can update both rows
+        else {
+            startRowArray[startCol] = '1';
+            endRowArray[endCol] = piece;
+        }
 
         rows[startRow] = compressFENRow(new String(startRowArray));
         rows[endRow] = compressFENRow(new String(endRowArray));
@@ -119,11 +132,5 @@ public class ChessService {
 
         System.out.println(fen);
         return String.join(" ", parts);
-    }
-
-    //TODO Move Logic ie Using Stockfish to check if a move is legal and if we should allow it
-    private boolean moveLogic()
-    {
-        return true;
     }
 }

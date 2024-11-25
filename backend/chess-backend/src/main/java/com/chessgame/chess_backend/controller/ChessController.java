@@ -16,14 +16,16 @@ public class ChessController {
 
     @Autowired
     private ChessService chessService;
+    @Autowired
     private GameState gameState;
     @Autowired
     private StockfishService stockfishService;
 
     // Constructor for logging initialization
-    public ChessController() {
+    public ChessController(StockfishService stockfishService, GameState gameState) {
         System.out.println("ChessController initialized!");
-        this.gameState = new GameState();
+        this.stockfishService = stockfishService;
+        this.gameState = gameState;
     }
 
     @GetMapping("/test")
@@ -43,21 +45,45 @@ public class ChessController {
         String moveToMake = move.getSource() + move.getTarget();
         System.out.println("Received move: " + moveToMake);
 
-        String currentMove = chessService.makeMove(moveToMake, gameState.getFen());
-        gameState.setFen(currentMove);
-        gameState.setCurrentPlayer("Black");
+        chessService.makeMove(moveToMake);
+        String[] parts = gameState.getFen().split(" ");
+        System.out.println("FEN: " + gameState.getFen());
+
+        if(gameState.getCheckmate())
+        {
+            System.out.println("Checkmate!");
+        }
+
+        if(parts[1].equals("b") && !gameState.getCheckmate()){
+            gameState.setTurn("Black");
+        }
+        else if (parts[1].equals("w") && !gameState.getCheckmate()){
+            gameState.setTurn("White");
+        }
+
+        System.out.println("We're Done Here!\n");
         return ResponseEntity.ok(gameState);
     }
 
     // Endpoint to make a move
     @PostMapping("/ai_move")
     public ResponseEntity<GameState> enemyMove() throws IOException {
-        String bestMove = stockfishService.enemyMove(gameState.getFen());
-        System.out.println("Received move: " + bestMove);
+        String[] parts = gameState.getFen().split(" ");
 
-        String currentMove = chessService.makeMove(bestMove, gameState.getFen());
-        gameState.setFen(currentMove);
-        gameState.setCurrentPlayer("White");
+        if(parts[1].equals("b")){
+            String bestMove = stockfishService.enemyMove(gameState.getFen());
+
+            chessService.makeMove(bestMove);
+            System.out.println("FEN Enemy: " + gameState.getFen());
+
+            if(gameState.getCheckmate())
+            {
+                System.out.println("Checkmate!");
+            }
+            else {
+                gameState.setTurn("White");
+            }
+        }
         return ResponseEntity.ok(gameState);
     }
 }
