@@ -37,6 +37,7 @@ const Login = ({ onLogin }) => {
                     />
                 </div>
                 <button type="submit">Login</button>
+                <h3> or </h3>
             <div className= "register-bar">
                 <button type = "button" onClick={() => window.location.href='/register'}>New? Register here.</button>
             </div>                

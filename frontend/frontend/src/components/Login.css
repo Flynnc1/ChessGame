@@ -12,9 +12,6 @@
 
 .register-bar button {
     position: relative;
-    top: 10px;
-    background-color: #ea1818;
-    color: white;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
@@ -76,6 +73,12 @@
 
 .login-form h2 {
     margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.login-form h3 {
+    font-size: 12px;
     text-align: center;
     color: #333;
 }
