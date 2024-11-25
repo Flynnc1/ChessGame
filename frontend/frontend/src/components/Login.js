@@ -1,22 +1,18 @@
 // src/components/Login.js
-import React, { useState } from "react";
+import React from "react";
 import './Login.css'; // Import the CSS file
 import { useNavigate } from "react-router-dom";
 
-const Login = ({ onLogin }) => {
+const Login = ({ onLogin, setIsLoggedIn, username, setUsername, password, setPassword, errorMessage, setErrorMessage }) => {
     const navigate = useNavigate();
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [errorMessage, setErrorMessage] = useState('');
 
     const handleSubmit = (e) => {
         e.preventDefault();
         if (username && password) {
-            // Handle login logic here
             onLogin(username, password);
+            setIsLoggedIn(true);
             navigate('/game');
-        }
-        else {
+        } else {
             setErrorMessage('Username and password are required.');
         }
     };
@@ -47,12 +43,12 @@ const Login = ({ onLogin }) => {
                     />
                 </div>
                 <button type="submit" onClick={handleSubmit}>Login</button>
-                <a href="/forgot_password" className= "forgot-password">Forgot Password?</a>   
+                <a href="/forgot_password" className="forgot-password">Forgot Password?</a>
                 <h3> or </h3>
-                <div className= "register-bar">
-                    <button type = "button" onClick={() => window.location.href='/register'}>New? Register here.</button>
+                <div className="register-bar">
+                    <button type="button" onClick={() => window.location.href='/register'}>New? Register here.</button>
                 </div>
-           </form>
+            </form>
         </div>
     );
 };

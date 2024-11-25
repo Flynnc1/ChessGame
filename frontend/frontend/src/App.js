@@ -15,6 +15,9 @@ const App = () => {
         status: "",
     });
     const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
     useEffect(() => {
         if (isLoggedIn) {
@@ -41,9 +44,16 @@ const App = () => {
         <Router>
             <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/login" element={<Login onLogin={handleLogin} />} />
-                {/* <Route path="/register" element={<div>Register Component</div>} /> Implement and import Register component */}
-                {/* <Route path="/stats" element={<div>Stats Component</div>} /> Implement and import Stats component */}
+                <Route path="/login" element={<Login 
+                    onLogin={handleLogin} 
+                    setIsLoggedIn={setIsLoggedIn} 
+                    username={username} 
+                    setUsername={setUsername} 
+                    password={password} 
+                    setPassword={setPassword} 
+                    errorMessage={errorMessage} 
+                    setErrorMessage={setErrorMessage} 
+                />} />
                 <Route path="/forgot_password" element={<ForgotPassword/>} /> 
                 <Route path="/game" element={isLoggedIn ? (
                     <div className="App">
@@ -54,7 +64,16 @@ const App = () => {
                         <ChessBoard gameState={gameState} setGameState={setGameState} />
                     </div>
                 ) : (
-                    <Login onLogin={handleLogin} />
+                    <Login 
+                        onLogin={handleLogin} 
+                        setIsLoggedIn={setIsLoggedIn} 
+                        username={username} 
+                        setUsername={setUsername} 
+                        password={password} 
+                        setPassword={setPassword} 
+                        errorMessage={errorMessage} 
+                        setErrorMessage={setErrorMessage} 
+                    />
                 )} />
             </Routes>
         </Router>
