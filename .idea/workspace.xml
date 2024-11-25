@@ -6,6 +6,10 @@
   <component name="ChangeListManager">
     <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/model/GameState.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/model/GameState.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/ChessService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/ChessService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,20 +27,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "checkmate-errorCleanup",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/chessgame",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;checkmate-errorCleanup&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/chessgame&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="ChessBackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="chess-backend" />
@@ -67,7 +71,8 @@
       <workItem from="1732224392991" duration="50000" />
       <workItem from="1732296413702" duration="13216000" />
       <workItem from="1732397522828" duration="4848000" />
-      <workItem from="1732480378415" duration="1040000" />
+      <workItem from="1732480378415" duration="2361000" />
+      <workItem from="1732557918773" duration="9726000" />
     </task>
     <servers />
   </component>
