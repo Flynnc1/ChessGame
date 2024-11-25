@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import ChessBoard from "./components/ChessBoard.js";
-import Sidebar from "./components/Sidebar.js";
+import ChessBoard from "./components/ChessBoard";
+import Sidebar from "./components/Sidebar";
 import { getStatus } from "./Api";
 import "./App.css";
-import GameInfo from "./components/GameInfo.js";
-import Login from "./components/Login.js"; // Import the Login component
-import Home from "./components/Home.js"; // Import the Home component
+import GameInfo from "./components/GameInfo";
+import Login from "./components/Login";
+import Home from "./components/Home";
 
 const App = () => {
     const [gameState, setGameState] = useState({
@@ -17,49 +17,48 @@ const App = () => {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState({
         username: "",
-        stats: { wins: 2, losses: 1, ratio: 2},
+        stats: { wins: 0, losses: 0, ratio: "0%" },
     });
 
     useEffect(() => {
+        // Fetch user stats and game status if logged in
         const fetchUserStats = async () => {
             try {
-                const response = await fetch("/api/user/stats"); // Replace with actual API endpoint
+                const response = await fetch("/api/user/stats"); // Replace with your API endpoint
                 const data = await response.json();
 
-                const { wins, losses } = data; // Assuming the API returns { wins: number, losses: number }
-
+                const { wins, losses } = data; // Assuming API returns { wins, losses }
                 const ratio = ((wins / (wins + losses)) * 100).toFixed(2) + "%";
 
-                setUser({
-                    username: "LoggedInPlayer",
+                setUser((prevUser) => ({
+                    ...prevUser,
                     stats: { wins, losses, ratio },
-                });
+                }));
             } catch (error) {
                 console.error("Failed to fetch user stats:", error);
             }
         };
 
         if (isLoggedIn) {
-            fetchGameStatus(); // Assuming this is a function you already have
-            fetchUserStats(); // Fetch user stats from API
+            fetchGameStatus(); // Fetch game state
+            fetchUserStats(); // Fetch user statistics
         }
     }, [isLoggedIn]);
 
     const fetchGameStatus = async () => {
         try {
-            const status = await getStatus();
+            const status = await getStatus(); // Assuming `getStatus` returns game state
             setGameState(status);
         } catch (error) {
-            console.error("Failed to fetch game status", error);
+            console.error("Failed to fetch game status:", error);
         }
     };
 
     const handleLogin = (username, password) => {
-        // Implement your login logic here
-        // For now, we'll simulate a successful login
+        // Simulated login logic
         if (username && password) {
             setIsLoggedIn(true);
-            setUser({ ...user, username }); // Set the username on login
+            setUser((prevUser) => ({ ...prevUser, username })); // Set the username
         } else {
             alert("Please enter valid credentials.");
         }
@@ -68,7 +67,10 @@ const App = () => {
     return (
         <Router>
             <Routes>
+                {/* Home Page */}
                 <Route path="/" element={<Home />} />
+
+                {/* Login Page */}
                 <Route
                     path="/login"
                     element={
@@ -77,6 +79,8 @@ const App = () => {
                         />
                     }
                 />
+
+                {/* Game Page */}
                 <Route
                     path="/game"
                     element={
@@ -95,7 +99,6 @@ const App = () => {
                                         username={user.username}
                                         stats={user.stats}
                                     />
-
                                 </div>
                             </div>
                         ) : (
