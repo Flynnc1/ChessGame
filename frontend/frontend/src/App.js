@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, useNavigate } from "react-router-dom";
 import ChessBoard from "./components/ChessBoard.js";
 import { getStatus } from "./Api";
 import './App.css'; // Import the CSS file
@@ -7,7 +7,7 @@ import GameInfo from "./components/GameInfo.js";
 import Login from "./components/Login.js"; // Import the Login component
 import Home from "./components/Home.js"; // Import the Home component
 import ForgotPassword from "./components/ForgotPassword.js";
-
+import Registration from "./components/Registration.js";
 const App = () => {
     const [gameState, setGameState] = useState({
         board: "start",
@@ -64,12 +64,23 @@ const App = () => {
         setIsLoggedIn(false);
     };
 
+    // Handle registration
+    const handleRegistration = (username, password, email, experienceLevel) => {
+        // Save registration state to localStorage
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+        setUsername(username);
+        setPassword(password);
+        setIsLoggedIn(true);
+    };
+
     return (
         <Router>
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/login" element={<Login onLogin={handleLogin} />} />
                 <Route path="/forgot_password" element={<ForgotPassword />} />
+                <Route path="/register" element={<Registration onRegistration={handleRegistration} />} />
                 <Route path="/game" element={isLoggedIn ? (
                     <div className="App">
                     <header className="App-header">
