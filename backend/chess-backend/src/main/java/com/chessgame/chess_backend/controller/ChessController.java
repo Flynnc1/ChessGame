@@ -49,9 +49,9 @@ public class ChessController {
         String[] parts = gameState.getFen().split(" ");
         System.out.println("FEN: " + gameState.getFen());
 
-        if(gameState.getCheckmate())
-        {
-            System.out.println("Checkmate!");
+        if(stockfishService.checkmateCheck()){
+            System.out.println("WHITE WON");
+            //Increment win count for player
         }
 
         if(parts[1].equals("b") && !gameState.getCheckmate()){
@@ -76,9 +76,9 @@ public class ChessController {
             chessService.makeMove(bestMove);
             System.out.println("FEN Enemy: " + gameState.getFen());
 
-            if(gameState.getCheckmate())
-            {
-                System.out.println("Checkmate!");
+            if(stockfishService.checkmateCheck()){
+                System.out.println("BLACK WON");
+                //Increment loss count for player
             }
             else {
                 gameState.setTurn("White");

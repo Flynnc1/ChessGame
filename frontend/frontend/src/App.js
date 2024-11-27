@@ -10,8 +10,8 @@ import ForgotPassword from "./components/ForgotPassword.js";
 import Registration from "./components/Registration.js";
 const App = () => {
     const [gameState, setGameState] = useState({
-        board: "start",
-        turn: "white",
+        board: "Not In Progress",
+        turn: "White",
         status: "",
     });
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -89,7 +89,10 @@ const App = () => {
                         <div onClick={handleLogout} className="logout-button">Logout</div>
                     </div>
                     </header>
-                        <GameInfo turn={gameState.turn} status={gameState.status} />
+                    {console.log("Checkmate status:", gameState.checkmate)}
+                        <GameInfo 
+                           turn={gameState.turn} 
+                           status={gameState.checkmate ? "Checkmate" : gameState.status} />
                         <ChessBoard gameState={gameState} setGameState={setGameState} />
                     </div>
                     

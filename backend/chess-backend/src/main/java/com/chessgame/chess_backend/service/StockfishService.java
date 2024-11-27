@@ -40,8 +40,7 @@ public class StockfishService {
 
 
         sendCommand("uci");
-        //System.out.println("Stockfish Output: \n" + output);
-
+        getOutput();
     }
 
     // Helper method to send a command to Stockfish
@@ -50,28 +49,42 @@ public class StockfishService {
         writer.flush();
     }
 
-    public String getOutput() throws IOException {
+    public void getOutput() throws IOException {
 
         StringBuilder output = new StringBuilder();
         String line;
         while ((line = reader.readLine()) != null) {
-            output.append(line).append("\n");
-            //System.out.println(line);
             if (line.startsWith("uciok") || line.startsWith("readyok")) {
                 break; // Stockfish should be ready now, you can stop reading
             }
-            if (line.startsWith("Legal moves:")){
-                output.append(line).append("\n");
-                break;
-            }
         }
-        return output.toString();
     }
 
     public boolean isValidMove(String fen, String move) throws IOException {
         sendCommand("position fen " + fen);
         sendCommand("go perft 3");
         return readMoveLegality(move);
+    }
+
+    public boolean checkmateCheck() throws IOException {
+        sendCommand("position fen " + gameState.getFen());
+        sendCommand("go movetime 100");
+
+        String line;
+
+        while ((line = reader.readLine()) != null) {
+            //System.out.println(line);
+            if (line.contains("bestmove (none)")) {
+                System.out.println("Checkmate!");
+                gameState.setCheckmate(true);
+                return true;
+            }
+            if (line.contains("bestmove")) {
+                return false;
+            }
+
+        }
+        return false;
     }
 
     public String enemyMove(String fen) throws IOException {
@@ -85,10 +98,6 @@ public class StockfishService {
                 String[] parts = line.split(" ");
                 return parts[1]; // Return the best move
             }
-            if (line.contains("Node searched: 0")) {
-                System.out.println("Checkmate!");
-                gameState.setCheckmate(true);
-            }
         }
         return null;
     }
@@ -96,7 +105,6 @@ public class StockfishService {
     // Send a FEN string and a move to Stockfish for validation
     public boolean readMoveLegality(String move) throws IOException {
         String line;
-        int nodeOccurance = 0;
         while ((line = reader.readLine()) != null) {
             System.out.println(line);
             if (line.contains(move)) {
@@ -106,11 +114,8 @@ public class StockfishService {
                 gameState.setCheckmate(true);
                 System.out.println("Checkmate!");
             }
-            if (line.contains("Node searched:")) {
-                nodeOccurance++;
-                if(nodeOccurance == 2){
-                    return false;
-                }
+            if (line.contains("Nodes searched:")) {
+                return false;
             }
         }
         return false;
