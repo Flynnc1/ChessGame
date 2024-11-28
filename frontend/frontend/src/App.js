@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
-import ChessBoard from "./components/ChessBoard";
-import Sidebar from "./components/Sidebar";
+import ChessBoard from "./components/ChessBoard.js";
 import { getStatus } from "./Api";
-import "./App.css";
-import GameInfo from "./components/GameInfo";
-import Login from "./components/Login";
-import Home from "./components/Home";
+import './App.css';
+import GameInfo from "./components/GameInfo.js";
+import Login from "./components/Login.js";
+import Home from "./components/Home.js";
+import ForgotPassword from "./components/ForgotPassword.js";
+import Sidebar from "./components/Sidebar";
+import Registration from "./components/Registration.js";
 
 const App = () => {
     const [gameState, setGameState] = useState({
-        board: "start",
-        turn: "white",
+        board: "Not In Progress",
+        turn: "White",
         status: "",
     });
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -19,32 +21,41 @@ const App = () => {
         username: "",
         stats: { wins: 0, losses: 0, ratio: "0%" },
     });
+    const [username, setUsername] = useState("");
+    const [password, setPassword] = useState("");
 
+    // Load the login state from localStorage when the component mounts
     useEffect(() => {
-        // Fetch user stats and game status if logged in
-        const fetchUserStats = async () => {
-            try {
-                const response = await fetch("/api/user/stats"); // Replace with your API endpoint
-                const data = await response.json();
+        const storedLoginState = localStorage.getItem("isLoggedIn");
+        const storedUsername = localStorage.getItem("username");
 
-                const { wins, losses } = data; // Assuming API returns { wins, losses }
-                const ratio = ((wins / (wins + losses)) * 100).toFixed(2) + "%";
-
-                setUser((prevUser) => ({
-                    ...prevUser,
-                    stats: { wins, losses, ratio },
-                }));
-            } catch (error) {
-                console.error("Failed to fetch user stats:", error);
-            }
-        };
-
-        if (isLoggedIn) {
+        if (storedLoginState === "true") {
+            setIsLoggedIn(true);
+            setUsername(storedUsername || "");
             fetchGameStatus(); // Fetch game state
-            fetchUserStats(); // Fetch user statistics
+            fetchUserStats();  // Fetch user statistics
         }
-    }, [isLoggedIn]);
+    }, []);
 
+    // Fetch user stats
+    const fetchUserStats = async () => {
+        try {
+            const response = await fetch("/api/user/stats"); // Replace with your API endpoint
+            const data = await response.json();
+
+            const { wins, losses } = data;
+            const ratio = ((wins / (wins + losses)) * 100).toFixed(2) + "%";
+
+            setUser((prevUser) => ({
+                ...prevUser,
+                stats: { wins, losses, ratio },
+            }));
+        } catch (error) {
+            console.error("Failed to fetch user stats:", error);
+        }
+    };
+
+    // Fetch game status
     const fetchGameStatus = async () => {
         try {
             const status = await getStatus(); // Assuming `getStatus` returns game state
@@ -54,62 +65,68 @@ const App = () => {
         }
     };
 
+    useEffect(() => {
+        if (isLoggedIn) {
+            fetchGameStatus();
+        }
+    }, [isLoggedIn]);
+
+    // Handle login
     const handleLogin = (username, password) => {
-        // Simulated login logic
         if (username && password) {
             setIsLoggedIn(true);
-            setUser((prevUser) => ({ ...prevUser, username })); // Set the username
+            setUser((prevUser) => ({ ...prevUser, username }));
+            localStorage.setItem("isLoggedIn", "true");
+            localStorage.setItem("username", username);
+            setUsername(username);
         } else {
             alert("Please enter valid credentials.");
         }
     };
 
+    // Handle logout
+    const handleLogout = () => {
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("username");
+        setUsername("");
+        setPassword("");
+        setIsLoggedIn(false);
+    };
+
+    // Handle registration
+    const handleRegistration = (username, password, email, experienceLevel) => {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("username", username);
+        setUsername(username);
+        setPassword(password);
+        setIsLoggedIn(true);
+    };
+
     return (
         <Router>
             <Routes>
-                {/* Home Page */}
                 <Route path="/" element={<Home />} />
-
-                {/* Login Page */}
-                <Route
-                    path="/login"
-                    element={
-                        <Login
-                            onLogin={(username, password) => handleLogin(username, password)}
-                        />
-                    }
-                />
-
-                {/* Game Page */}
-                <Route
-                    path="/game"
-                    element={
-                        isLoggedIn ? (
-                            <div className="App">
-                                <header className="App-header">
-                                    <h1>Chess Game</h1>
-                                </header>
-                                <GameInfo turn={gameState.turn} status={gameState.status} />
-                                <div className="game-container">
-                                    <ChessBoard
-                                        gameState={gameState}
-                                        setGameState={setGameState}
-                                    />
-                                    <Sidebar
-                                        username={user.username}
-                                        stats={user.stats}
-                                    />
-                                </div>
+                <Route path="/login" element={<Login onLogin={handleLogin} />} />
+                <Route path="/forgot_password" element={<ForgotPassword />} />
+                <Route path="/register" element={<Registration onRegistration={handleRegistration} />} />
+                <Route path="/game" element={isLoggedIn ? (
+                    <div className="App">
+                        <header className="App-header">
+                            <h1>Chess Game</h1>
+                            <div className="logout-container">
+                                <div onClick={handleLogout} className="logout-button">Logout</div>
                             </div>
-                        ) : (
-                            <Login
-                                onLogin={(username, password) =>
-                                    handleLogin(username, password)
-                                }
-                            />
-                        )
-                    }
-                />
+                        </header>
+                        <GameInfo
+                            turn={gameState.turn}
+                            status={gameState.checkmate ? "Checkmate" : gameState.status}
+                        />
+                        <ChessBoard gameState={gameState} setGameState={setGameState} />
+                        <Sidebar username={user.username} stats={user.stats} />
+                    </div>
+                ) : (
+                    <Login onLogin={handleLogin} />
+                )} />
             </Routes>
         </Router>
     );

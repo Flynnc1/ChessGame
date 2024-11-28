@@ -1,16 +1,21 @@
 package com.chessgame.chess_backend.model;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class GameState {
     private Board board;
     private String turn;
     private String status;
     private String fen;
     private String currentPlayer;
+    private boolean checkmate;
 
     public GameState() {
         this.fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
         this.turn = "White";      // White starts first
         this.status = "Game Started";
+        this.checkmate = false;
     }
 
     // Getters and Setters
@@ -18,9 +23,11 @@ public class GameState {
         return fen;
     }
 
-    public void setFen(String fen) {
-        this.fen = fen;
-    }
+    public void setFen(String fen) {this.fen = fen;}
+
+    public Boolean getCheckmate() {return checkmate;}
+
+    public void setCheckmate(Boolean checkmate) {this.checkmate = checkmate;}
 
     public String getCurrentPlayer() {return currentPlayer;}
 
@@ -28,15 +35,13 @@ public class GameState {
         this.currentPlayer = currentPlayer;
     }
 
-    public Board getBoard() {
-        return board;
-    }
+    public Board getBoard() {return board;}
 
     public String getTurn() {
         return turn;
     }
 
-    public void setTurn() {this.turn = turn;}
+    public void setTurn(String turn) {this.turn = turn;}
 
     public String getStatus() {
         return status;

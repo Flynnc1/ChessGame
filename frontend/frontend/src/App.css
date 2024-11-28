@@ -22,3 +22,44 @@
 .sidebar {
   margin-left: 20px;
 }
+/* Logout Button Container */
+.logout-container {
+  display: flex;
+  justify-content: flex-end; /* Align to the right */
+  width: 98%; /* Take the full width of the header */
+  margin-top: -20px; /* Adjust margin to position relative to the header title */
+  padding-right: 20px; /* Add spacing from the edge */
+}
+
+/* Logout Button */
+.logout-button {
+  background-color: #5d5d5d; /* Red background */
+  border: none; /* Remove border */
+  color: white; /* White text */
+  padding: 10px 20px; /* Padding for size */
+  text-align: center; /* Centered text */
+  text-decoration: none; /* Remove underline */
+  display: inline-block; /* Inline-block layout */
+  font-size: 16px; /* Font size */
+  margin: 10px; /* Margin around the button */
+  cursor: pointer; /* Hand cursor */
+  border-radius: 5px; /* Rounded corners */
+  transition: background-color 0.3s ease; /* Smooth color transition */
+}
+
+/* Hover Effect */
+.logout-button:hover {
+  background-color: #d32f2f; /* Darker red on hover */
+}
+
+/* For Responsiveness */
+@media (max-width: 768px) {
+  .logout-container {
+    justify-content: center; /* Center logout button on smaller screens */
+    margin-top: 10px; /* Adjust margin */
+  }
+  .logout-button {
+    font-size: 14px; /* Smaller font for mobile */
+    padding: 8px 15px; /* Adjust padding for mobile */
+  }
+}

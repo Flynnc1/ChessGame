@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="feat: add sidebar">
-      <change afterPath="$PROJECT_DIR$/frontend/frontend/src/components/Sidebar.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/frontend/src/components/Sidebar.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/App.css" afterDir="false" />
+    <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/frontend/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/App.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -42,10 +42,9 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "ruslan",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/3rdYear/chessgame",
-    "list.type.of.created.stylesheet": "CSS",
+    "last_opened_file_path": "D:/chessgame",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -83,6 +82,10 @@
       <workItem from="1731950458746" duration="1634000" />
       <workItem from="1732224392991" duration="50000" />
       <workItem from="1732296413702" duration="13216000" />
+      <workItem from="1732397522828" duration="4848000" />
+      <workItem from="1732480378415" duration="2361000" />
+      <workItem from="1732557918773" duration="9726000" />
+      <workItem from="1732643714054" duration="5709000" />
     </task>
     <task id="LOCAL-00001" summary="feat: add sidebar">
       <option name="closed" value="true" />
