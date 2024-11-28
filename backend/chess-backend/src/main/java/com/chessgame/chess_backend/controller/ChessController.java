@@ -1,14 +1,19 @@
 package com.chessgame.chess_backend.controller;
 
+import java.io.IOException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.chessgame.chess_backend.model.GameState;
 import com.chessgame.chess_backend.model.Move;
 import com.chessgame.chess_backend.service.ChessService;
 import com.chessgame.chess_backend.service.StockfishService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/chess")
@@ -31,6 +36,13 @@ public class ChessController {
     @GetMapping("/test")
     public ResponseEntity<String> testEndpoint() {
         return ResponseEntity.ok("Test endpoint works!");
+    }
+
+    // Endpoint to start the game
+    @PostMapping("/start")
+    public ResponseEntity<GameState> startGame() {
+        gameState.setStatus("Game Started");
+        return ResponseEntity.ok(gameState);
     }
 
     // Endpoint to get the current game state
