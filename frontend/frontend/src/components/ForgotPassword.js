@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './ForgotPassword.css';
+import { resetPassword } from '../Api';
 
 const ForgotPassword = () => {
     const [username, setUsername] = useState('');
@@ -9,16 +10,21 @@ const ForgotPassword = () => {
     const [isResetting, setIsResetting] = useState(false);
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         // Add password reset logic here
         setMessage('While you will submit a new password at this stage, the change will not be complete until you verify your authenticity through the email sent to you.');
         setIsResetting(true);
     };
 
-    const handlePasswordReset = (e) => {
+    const handlePasswordReset = async (e) => {
         e.preventDefault();
-        // Add password setting logic here
+        try {
+            await resetPassword(username, newPassword);
+            navigate('/login');
+        } catch (error) {
+            console.error("Error during registration:", error);
+        }
         setMessage('Your password has been successfully reset.');
         setIsResetting(false);
         navigate('/login'); // Redirect to login page

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import ChessBoard from "./components/ChessBoard.js";
-import { getStatus } from "./Api";
+import { getStatus, getUser } from "./Api";
 import './App.css';
 import GameInfo from "./components/GameInfo.js";
 import Login from "./components/Login.js";
@@ -74,15 +74,27 @@ const App = () => {
     }, [isLoggedIn]);
 
     // Handle login
-    const handleLogin = (username, password) => {
-        if (username && password) {
-            setIsLoggedIn(true);
-            setUser((prevUser) => ({ ...prevUser, username }));
-            localStorage.setItem("isLoggedIn", "true");
-            localStorage.setItem("username", username);
-            setUsername(username);
-        } else {
-            alert("Please enter valid credentials.");
+    const handleLogin = async (username, password) => {
+        try {
+            if (username && password) {
+                const userData = await getUser(username);
+                setIsLoggedIn(true);
+                setUser({
+                    username: userData.username,
+                    stats: {
+                        wins: userData.wins,
+                        losses: userData.losses,
+                        ratio: ((userData.wins / (userData.wins + userData.losses)) * 100).toFixed(2) + "%",
+                    },
+                });
+                localStorage.setItem("isLoggedIn", "true");
+                localStorage.setItem("username", username);
+                setUsername(username);
+            } else {
+                alert("Please enter valid credentials.");
+            }
+        } catch (error) {
+            console.error("Error during login:", error);
         }
     };
 

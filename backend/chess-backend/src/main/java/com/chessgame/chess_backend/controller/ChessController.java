@@ -12,8 +12,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.chessgame.chess_backend.model.GameState;
 import com.chessgame.chess_backend.model.Move;
+import com.chessgame.chess_backend.model.User;
 import com.chessgame.chess_backend.service.ChessService;
 import com.chessgame.chess_backend.service.StockfishService;
+import com.chessgame.chess_backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/chess")
@@ -25,6 +27,8 @@ public class ChessController {
     private GameState gameState;
     @Autowired
     private StockfishService stockfishService;
+    @Autowired
+    private UserService userService;
 
     // Constructor for logging initialization
     public ChessController(StockfishService stockfishService, GameState gameState) {
@@ -70,16 +74,17 @@ public class ChessController {
         String[] parts = gameState.getFen().split(" ");
         System.out.println("FEN: " + gameState.getFen());
 
-        if(stockfishService.checkmateCheck()){
+        if (stockfishService.checkmateCheck()) {
             System.out.println("WHITE WON");
             gameState.setStatus("Checkmate");
-            //Increment win count for player
+            User player = userService.getUserByUsername(gameState.getCurrentPlayer());
+            player.incrementWins();
+            userService.saveUser(player);
         }
 
-        if(parts[1].equals("b") && !gameState.getCheckmate()){
+        if (parts[1].equals("b") && !gameState.getCheckmate()) {
             gameState.setTurn("Black");
-        }
-        else if (parts[1].equals("w") && !gameState.getCheckmate()){
+        } else if (parts[1].equals("w") && !gameState.getCheckmate()) {
             gameState.setTurn("White");
         }
 
@@ -91,18 +96,21 @@ public class ChessController {
     public ResponseEntity<GameState> enemyMove() throws IOException {
         String[] parts = gameState.getFen().split(" ");
 
-        if(parts[1].equals("b")){
+        if (parts[1].equals("b")) {
             String bestMove = stockfishService.enemyMove(gameState.getFen());
 
             chessService.makeMove(bestMove);
             System.out.println("FEN Enemy: " + gameState.getFen());
 
-            if(stockfishService.checkmateCheck()){
+            if (stockfishService.checkmateCheck()) {
                 System.out.println("BLACK WON");
                 gameState.setStatus("Checkmate");
-                //Increment loss count for player
-            }
-            else {
+                // Increment loss count for player
+                User player = userService.getUserByUsername(gameState.getCurrentPlayer());
+                player.incrementLosses();
+                userService.saveUser(player);
+                System.out.println("Updated Losses: " + player.getLosses());
+            } else {
                 gameState.setTurn("White");
             }
         }

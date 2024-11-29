@@ -8,7 +8,7 @@ const Home = () => {
         <div className="home-container">
             <h1>Welcome to Group 07's Chess Game</h1>
             <div className="home-links">
-                <Link to="/game" className="home-link">Login to Play</Link>
+                <Link to="/login" className="home-link">Login to Play</Link>
                 {/* <Link to="/register" className="home-link">Register</Link> */}
                 {/* <Link to="/stats" className="home-link">Stats</Link> */}
             </div>
