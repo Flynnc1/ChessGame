@@ -1,14 +1,19 @@
 package com.chessgame.chess_backend.controller;
 
+import java.io.IOException;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.chessgame.chess_backend.model.GameState;
 import com.chessgame.chess_backend.model.Move;
 import com.chessgame.chess_backend.service.ChessService;
 import com.chessgame.chess_backend.service.StockfishService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
-import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/chess")
@@ -33,6 +38,22 @@ public class ChessController {
         return ResponseEntity.ok("Test endpoint works!");
     }
 
+    // Endpoint to start the game
+    @PostMapping("/start")
+    public ResponseEntity<GameState> startGame() {
+        gameState.setStatus("In Progress");
+        return ResponseEntity.ok(gameState);
+    }
+
+    // Endpoint to start the game
+    @PostMapping("/restart")
+    public ResponseEntity<GameState> restartGame() throws IOException {
+        gameState.reset();
+        stockfishService.close();
+        stockfishService.openStockfish();
+        return ResponseEntity.ok(gameState);
+    }
+
     // Endpoint to get the current game state
     @GetMapping("/status")
     public ResponseEntity<GameState> getStatus() {
@@ -49,9 +70,9 @@ public class ChessController {
         String[] parts = gameState.getFen().split(" ");
         System.out.println("FEN: " + gameState.getFen());
 
-        if(gameState.getCheckmate())
-        {
-            System.out.println("Checkmate!");
+        if(stockfishService.checkmateCheck()){
+            System.out.println("WHITE WON");
+            //Increment win count for player
         }
 
         if(parts[1].equals("b") && !gameState.getCheckmate()){
@@ -61,7 +82,6 @@ public class ChessController {
             gameState.setTurn("White");
         }
 
-        System.out.println("We're Done Here!\n");
         return ResponseEntity.ok(gameState);
     }
 
@@ -76,9 +96,9 @@ public class ChessController {
             chessService.makeMove(bestMove);
             System.out.println("FEN Enemy: " + gameState.getFen());
 
-            if(gameState.getCheckmate())
-            {
-                System.out.println("Checkmate!");
+            if(stockfishService.checkmateCheck()){
+                System.out.println("BLACK WON");
+                //Increment loss count for player
             }
             else {
                 gameState.setTurn("White");

@@ -14,7 +14,14 @@ public class GameState {
     public GameState() {
         this.fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
         this.turn = "White";      // White starts first
-        this.status = "Game Started";
+        this.status = "Not Started";
+        this.checkmate = false;
+    }
+
+    public void reset() {
+        this.fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+        this.turn = "White";      // White starts first
+        this.status = "Not Started";
         this.checkmate = false;
     }
 
@@ -54,4 +61,5 @@ public class GameState {
     public void switchTurn() {
         this.turn = this.turn.equals("white") ? "black" : "white";
     }
+    
 }

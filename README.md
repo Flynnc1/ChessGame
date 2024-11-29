@@ -1,42 +1,54 @@
+# ChessGame
 
-## Name
-ChessGame
 ## Description
-Group 07 software engineering project. Chessboard game that utilises react-chessboard.
+ChessGame is a group project (Group 07) for Software Engineering. It features a dynamic chessboard game built with React and leverages the **react-chessboard** library for board visualization. This application includes user authentication, game state management, and player statistics tracking.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+---
 
 ## Installation
-Need to install the following:
-- npm install react
-- npm install axios
-- npm install react-chessboard
+To set up the ChessGame project locally, you need to install the required dependencies:
+
+1. Clone the repository:
+   git clone https://gitlab.scss.tcd.ie/csu33012-2425-group07/chessgame.git
+   cd chessgame
+
+2. Install dependencies:
+    npm install react
+    npm install axios
+    npm install react-chessboard
+
+3. Run application
+    Frontend:
+        From ./chessgame, change directory with cd frontend/frontend
+            -> Then execute "npm start"
+
+    Backend:
+        From ./chessgame, change directory with cd backend/chessbackend
+            -> Then execute "./mvnw spring-boot:run"
+
+--- 
 
 ## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Features:
+- **User Login/Registration**: Authenticate using the login or registration form.
+- **Chess Gameplay**: Play a game of chess with full game state tracking.
+- **Game Info Sidebar**: View player statistics (wins, losses, and win ratio).
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+#### Example:
+1. Navigate to the home page: `/`.
+2. Login or Register to access gameplay.
+3. Start a new game and monitor progress via the sidebar.
+
+
+---
 
 ## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Planned features and improvements:
+- **Online Multiplayer**: Allow users to play against other online players.
+- **Matchmaking**: Add user ranking and skill-based matchmaking.
+- **Game History**: View past games and analyze moves.
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+---
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-Under development.
+    
