@@ -88,7 +88,7 @@ const App = () => {
 
     // Handle logout
     const handleLogout = () => {
-        localStorage.removeItem("isLoggedIn");
+        localStorage.setItem("isLoggedIn", "false");
         localStorage.removeItem("username");
         setUsername("");
         setPassword("");
