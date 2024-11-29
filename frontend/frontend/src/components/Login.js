@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import './Login.css'; // Import the CSS file
 import { useNavigate } from "react-router-dom";
+import { getUser } from "../Api.js";
 
 const Login = ({ onLogin }) => {
     const navigate = useNavigate();
@@ -11,31 +12,25 @@ const Login = ({ onLogin }) => {
     const [password, setPassword] = useState("");
     const [errorMessage, setErrorMessage] = useState("");
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        if (username && password) {
-            onLogin(username, password); // Call the onLogin function passed as a prop
-            navigate('/game'); // Navigate to the game route
-        } else {
-            setErrorMessage('Username and password are required.'); // Set the error message
+        try {
+            const user = await getUser(username);
+            console.log("Response from getUser:", user);
+            console.log("Fetched user:", user);
+            console.log("Entered password:", password);
+            console.log("Entered username:", username);
+            if (username === user.username && password === user.password) {
+                onLogin(username, password); // Call the onLogin function passed as a prop
+                navigate('/game'); // Navigate to the game route
+            } else {
+                setErrorMessage('Username and password are required.'); // Set the error message
+            }
+        } catch (error) {
+            console.error("Error during login:", error);
+            setErrorMessage('Error during login. Please try again.');
         }
     };
-
-    //const handleSubmit = async (e) => {
-    //    e.preventDefault();
-    //    try {
-    //        const user = await getUser(username);
-    //        if (username && password) {
-    //            onLogin(username, password); // Call the onLogin function passed as a prop
-    //            navigate('/game'); // Navigate to the game route
-    //        } else {
-    //            setErrorMessage('Username and password are required.'); // Set the error message
-    //        }
-    //    } catch (error) {
-    //        console.error("Error during login:", error);
-    //        setErrorMessage('Error during login. Please try again.');
-    //    }
-    //};
 
     return (
         <div className="login-container">

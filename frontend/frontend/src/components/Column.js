@@ -7,7 +7,7 @@ const Column = ({ gameState, setGameState, user }) => {
     return (
         <div className="info-container">
             <GameInfo turn={gameState.turn} status={gameState.checkmate ? "Checkmate" : gameState.status} />
-            <Sidebar username={user.username} stats={user.stats} gameState={gameState} setGameState={setGameState} />
+            <Sidebar gameState={gameState} setGameState={setGameState} user={user} />
         </div>
     );
 };

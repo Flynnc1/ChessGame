@@ -2,9 +2,14 @@ import React, { useEffect, useState } from "react";
 import { startNewGame, restartGame } from "../Api";
 import "./Sidebar.css";
 
-const Sidebar = ({ username, stats, gameState, setGameState }) => {
+const Sidebar = ({ user, stats, gameState, setGameState }) => {
 
-    const { wins, losses, ratio } = stats || { wins: 0, losses: 0, ratio:0 };
+    console.log(user.stats);
+    const { wins, losses, ratio } = user.stats || { wins: 0, losses: 0, ratio:0 };
+    console.log(wins);
+    console.log(losses);
+    console.log(ratio);
+    
     const [isStartDisabled, setIsStartDisabled] = useState(false);
     const [isRestartDisabled, setIsRestartDisabled] = useState(true);
     const [timer, setTimer] = useState(0);
@@ -59,10 +64,10 @@ const Sidebar = ({ username, stats, gameState, setGameState }) => {
         <div className="sidebar">
             <h2>Player Info</h2>
             <div className="sidebar-content">
-                <p><strong>Username:</strong> {username || "Guest"}</p>
+                <p><strong>Username:</strong> {user.username || "Guest"}</p>
                 <p><strong>Wins:</strong> {wins}</p>
                 <p><strong>Losses:</strong> {losses}</p>
-                <p><strong>Ratio:</strong> {ratio}</p>
+                <p><strong>Win Rate:</strong> {ratio}</p>
             </div>
             <div className="timer">
                 <p className="timer"><strong></strong> {formatTime(timer)}</p>

@@ -65,7 +65,21 @@ export const createUser = async (username, password) => {
 
 export const getUser = async (username, password) => {
     try {
-        const response = await axios.post(`${USER_API_URL}/{username}`, { username});
+        console.log("Before:");
+        const response = await axios.get(`${USER_API_URL}/findUser/${username}`);
+        console.log("After:");
+        return response.data;
+    } catch (error) {
+        console.error("Error creating user:", error);
+        throw error;
+    }
+}
+
+export const resetPassword = async (username, newPassword) => {
+    try {
+        console.log("Before:");
+        const response = await axios.post(`${USER_API_URL}/resetPassword`, {username, newPassword});
+        console.log("After:");
         return response.data;
     } catch (error) {
         console.error("Error creating user:", error);
