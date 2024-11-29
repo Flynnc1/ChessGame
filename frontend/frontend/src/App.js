@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import ChessBoard from "./components/ChessBoard.js";
-import { getStatus, getUser } from "./Api";
+import { getStatus, getUser, restartGame } from "./Api";
 import './App.css';
 import GameInfo from "./components/GameInfo.js";
 import Login from "./components/Login.js";
@@ -99,9 +99,16 @@ const App = () => {
     };
 
     // Handle logout
-    const handleLogout = () => {
+    const handleLogout = async () => {
         localStorage.setItem("isLoggedIn", "false");
         localStorage.removeItem("username");
+        try {
+            const restartGameState = await restartGame();
+            setGameState(restartGameState);
+        }
+        catch (error) {
+            console.error("Failed to restart game", error);
+        }
         setUsername("");
         setPassword("");
         setIsLoggedIn(false);

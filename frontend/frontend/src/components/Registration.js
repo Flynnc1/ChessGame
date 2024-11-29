@@ -24,7 +24,7 @@ const Registration = ({ onRegistration }) => {
         try {
             await createUser(username, password);
             onRegistration(username, password, email, experienceLevel);
-            navigate('/game');
+            navigate('/login');
         } catch (error) {
             console.error("Error during registration:", error);
         }

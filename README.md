@@ -1,5 +1,8 @@
 # ChessGame
 
+## Video-Link
+https://media.heanet.ie/secure/file/9ddd6a470b4643fea9499c5287488c64
+
 ## Description
 ChessGame is a group project (Group 07) for Software Engineering. It features a dynamic chessboard game built with React and leverages the **react-chessboard** library for board visualization. It also uses the *Stockfish API* (External Service) for the AI opponent that the user plays each time. This application includes user authentication, game state management, player statistics tracking, and an AI/CPU opponent.
 
