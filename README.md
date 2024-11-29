@@ -16,15 +16,26 @@ To set up the ChessGame project locally, you need to install the required depend
     npm install react
     npm install axios
     npm install react-chessboard
+    npm install --save-dev jest
+
+    After installing the above, to run front-end tests, either: 
+    1. (ON VSCODE)
+    navigate to "chessgame\frontend\frontend\src\__tests__\frontend.test.js" and use the Jest extension to run given tests.
+
+    OR
+
+    2. (ON POWERSHELL)
+    Change directory to "chessgame\frontend\frontend" and run "npm test".
 
 3. Run application
-    Frontend:
-        From ./chessgame, change directory with cd frontend/frontend
-            -> Then execute "npm start"
+    Do both of:
+    1. Frontend:
+            From ./chessgame, change directory with cd frontend/frontend
+                -> Then execute "npm start"
 
-    Backend:
-        From ./chessgame, change directory with cd backend/chessbackend
-            -> Then execute "./mvnw spring-boot:run"
+    2. Backend:
+            From ./chessgame, change directory with cd backend/chessbackend
+                -> Then execute "./mvnw spring-boot:run"
 
 --- 
 
