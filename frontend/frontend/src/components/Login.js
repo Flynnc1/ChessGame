@@ -61,7 +61,7 @@ const Login = ({ onLogin }) => {
                 <a href="/forgot_password" className="forgot-password">Forgot Password?</a>
                 <h3> or </h3>
                 <div className="register-bar">
-                    <button type="button" onClick={() => window.location.href='/register'}>New? Register here.</button>
+                <button type="button" onClick={() => navigate('/register')}>New? Register here.</button>
                 </div>
             </form>
         </div>

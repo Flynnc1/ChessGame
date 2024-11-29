@@ -31,7 +31,7 @@ To set up the ChessGame project locally, you need to install the required depend
     OR
 
     2. (ON POWERSHELL)
-    Change directory to "chessgame\frontend\frontend" and run "npm test".
+    Change directory to "chessgame\frontend\frontend" and run "npm test". When prompted by the test console press 'a' to run all tests.
 
 
     - BACKEND:
