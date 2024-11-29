@@ -1,5 +1,8 @@
 # ChessGame
 
+## IMPORTANT
+Our project is named "csu33012-2425-project07" but is found at the URL "https://gitlab.scss.tcd.ie/csu33012-2425-group07/chessgame"
+
 ## Video-Link
 https://media.heanet.ie/secure/file/9ddd6a470b4643fea9499c5287488c64
 
@@ -16,10 +19,20 @@ To set up the ChessGame project locally, you need to install the required depend
    cd chessgame
 
 2. Install dependencies:
+    Frontend:
+    Install Node.js
     npm install react
     npm install axios
+      - (If running frontend tests) 
+        npm install axios@0.21.1
+        npm install --save-dev babel-jest @babel/preset-env @babel/preset-react
+        npm install --save-dev @babel/plugin-proposal-private-property-in-object 
     npm install react-chessboard
     npm install --save-dev jest
+
+    Backend:
+    Download Apache Maven 3.9.9 and add the bin folder to your PATH
+    Ensure Java21 is installed and added to your PATH
 
     TESTS:
 
@@ -31,7 +44,7 @@ To set up the ChessGame project locally, you need to install the required depend
     OR
 
     2. (ON POWERSHELL)
-    Change directory to "chessgame\frontend\frontend" and run "npm test". When prompted by the test console press 'a' to run all tests.
+    Change directory to "chessgame\frontend\frontend" and run "npm test".
 
 
     - BACKEND:
