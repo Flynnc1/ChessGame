@@ -1,7 +1,7 @@
 # ChessGame
 
 ## Description
-ChessGame is a group project (Group 07) for Software Engineering. It features a dynamic chessboard game built with React and leverages the **react-chessboard** library for board visualization. This application includes user authentication, game state management, and player statistics tracking.
+ChessGame is a group project (Group 07) for Software Engineering. It features a dynamic chessboard game built with React and leverages the **react-chessboard** library for board visualization. It also uses the *Stockfish API* (External Service) for the AI opponent that the user plays each time. This application includes user authentication, game state management, player statistics tracking, and an AI/CPU opponent.
 
 ---
 
@@ -33,7 +33,7 @@ To set up the ChessGame project locally, you need to install the required depend
 
     - BACKEND:
     Tests for the Chess Game Engine Controller and User Repository (database) can be found at 'chessgame\backend\chess-backend\src\test\java\com\chessgame\chess_backend\controller'.
-        -> They can be run using ChessBackendApplcationTests.java or by running "mvn test" in a terminal anywhere in the backend directory.
+        -> They can be run using ChessBackendApplcationTests.java or by running "mvn test" in a terminalg anywhere in the backend directory.
 
 3. Run application
     Do both of:
