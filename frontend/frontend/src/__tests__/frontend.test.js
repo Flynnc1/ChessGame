@@ -23,6 +23,7 @@ test('renders login page when not logged in', () => {
   expect(loginButton).toBeInTheDocument();
 });
 
+//BROKEN TEST CASE ON SOME MACHINES
 test('handles login', () => {
 
   localStorage.removeItem('isLoggedIn');
@@ -47,6 +48,7 @@ test('handles login', () => {
   localStorage.removeItem('username');
 });
 
+//BROKEN TEST CASE ON SOME MACHINES
 test('handles logout', () => {
   
   localStorage.setItem('isLoggedIn', 'false');
