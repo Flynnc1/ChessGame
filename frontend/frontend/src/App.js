@@ -8,13 +8,15 @@ import Login from "./components/Login.js";
 import Home from "./components/Home.js";
 import ForgotPassword from "./components/ForgotPassword.js";
 import Sidebar from "./components/Sidebar";
+import Column from "./components/Column";
+import MainDisplay from "./components/MainDisplay";
 import Registration from "./components/Registration.js";
 
 const App = () => {
     const [gameState, setGameState] = useState({
-        board: "Not In Progress",
+        board: "",
         turn: "White",
-        status: "",
+        status: "Not Started",
     });
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [user, setUser] = useState({
@@ -117,12 +119,7 @@ const App = () => {
                                 <div onClick={handleLogout} className="logout-button">Logout</div>
                             </div>
                         </header>
-                        <GameInfo
-                            turn={gameState.turn}
-                            status={gameState.checkmate ? "Checkmate" : gameState.status}
-                        />
-                        <ChessBoard gameState={gameState} setGameState={setGameState} />
-                        <Sidebar username={user.username} stats={user.stats} />
+                        <MainDisplay gameState={gameState} setGameState={setGameState} user={user} />
                     </div>
                 ) : (
                     <Login onLogin={handleLogin} />

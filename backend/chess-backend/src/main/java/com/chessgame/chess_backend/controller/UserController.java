@@ -5,6 +5,8 @@ import com.chessgame.chess_backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/users")
 public class UserController {
@@ -13,7 +15,11 @@ public class UserController {
     private UserService userService;
 
     @PostMapping("/create")
-    public User createUser(@RequestParam String username, @RequestParam String password) {
+    public User createUser(@RequestBody Map<String, String> payload) {
+        String username = payload.get("username");
+        String password = payload.get("password");
+        System.out.println(username);
+        System.out.println(password);
         return userService.createUser(username, password);
     }
 

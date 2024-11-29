@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import './Registration.css';
 import { Link, useNavigate } from "react-router-dom";
 import Login from "./Login.js"; 
+import { createUser } from "../Api.js";
 
 const Registration = ({ onRegistration }) => {
     const [username, setUsername] = useState("");
@@ -13,21 +14,26 @@ const Registration = ({ onRegistration }) => {
 
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         if (password !== confirmPassword) {
             console.log("Passwords do not match");
             alert("Passwords do not match");
             return;
         }
-        navigate('/game');
-        onRegistration(username, password,email,experienceLevel);
+        try {
+            await createUser(username, password);
+            onRegistration(username, password, email, experienceLevel);
+            navigate('/game');
+        } catch (error) {
+            console.error("Error during registration:", error);
+        }
     };
 
     return (
         <div className="registration-container">
             <form className="registration-form" onSubmit={handleSubmit}>
-                <h2>Login</h2>
+                <h2>Register</h2>
                 <div className="form-group">
                     <label htmlFor="username">Username</label>
                     <input

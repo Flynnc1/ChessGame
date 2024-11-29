@@ -41,7 +41,16 @@ public class ChessController {
     // Endpoint to start the game
     @PostMapping("/start")
     public ResponseEntity<GameState> startGame() {
-        gameState.setStatus("Game Started");
+        gameState.setStatus("In Progress");
+        return ResponseEntity.ok(gameState);
+    }
+
+    // Endpoint to start the game
+    @PostMapping("/restart")
+    public ResponseEntity<GameState> restartGame() throws IOException {
+        gameState.reset();
+        stockfishService.close();
+        stockfishService.openStockfish();
         return ResponseEntity.ok(gameState);
     }
 
@@ -63,6 +72,7 @@ public class ChessController {
 
         if(stockfishService.checkmateCheck()){
             System.out.println("WHITE WON");
+            gameState.setStatus("Checkmate");
             //Increment win count for player
         }
 
@@ -73,7 +83,6 @@ public class ChessController {
             gameState.setTurn("White");
         }
 
-        System.out.println("We're Done Here!\n");
         return ResponseEntity.ok(gameState);
     }
 
@@ -90,6 +99,7 @@ public class ChessController {
 
             if(stockfishService.checkmateCheck()){
                 System.out.println("BLACK WON");
+                gameState.setStatus("Checkmate");
                 //Increment loss count for player
             }
             else {

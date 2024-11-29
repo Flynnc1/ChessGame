@@ -23,12 +23,15 @@ public class StockfishService {
     public StockfishService(GameState gameState) throws IOException {
 
         this.gameState = gameState;
+        openStockfish();
+    }
 
+    public void openStockfish() throws IOException {
         // Load the Stockfish executable from the classpath
         String path = getClass()
-                        .getClassLoader()
-                        .getResource("stockfish/stockfish-windows-x86-64-avx2.exe")
-                        .getPath();
+                .getClassLoader()
+                .getResource("stockfish/stockfish-windows-x86-64-avx2.exe")
+                .getPath();
 
         // Decode the URL-encoded path (handles spaces and special characters)
         path = java.net.URLDecoder.decode(path, StandardCharsets.UTF_8);
@@ -106,7 +109,7 @@ public class StockfishService {
     public boolean readMoveLegality(String move) throws IOException {
         String line;
         while ((line = reader.readLine()) != null) {
-            System.out.println(line);
+            //System.out.println(line);
             if (line.contains(move)) {
                 return true;
             }

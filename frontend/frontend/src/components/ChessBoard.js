@@ -18,6 +18,10 @@ const ChessBoard = ({ gameState, setGameState }) => {
     };
 
     const onDrop = async (sourceSquare, targetSquare) => {
+        if(gameState.status !== "In Progress") {
+            console.log("Game hasn't started or is finished")
+            return;
+        }
         const move = { source: sourceSquare, target: targetSquare };
         console.log("Move made: ", move);  // Log the move to the console
         try {
@@ -44,6 +48,8 @@ const ChessBoard = ({ gameState, setGameState }) => {
                     position={gameState.fen}
                     onPieceDrop={(source, target) => onDrop(source, target)}
                     boardWidth={600} // Adjust the board width to match the container size
+                    //working on this part
+                    arePiecesDraggable={gameState.status === "In Progress"} // Can only drag pieces when game is in progress
                 />
             </div>
         </div>

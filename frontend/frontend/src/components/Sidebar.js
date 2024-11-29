@@ -1,8 +1,59 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { startNewGame, restartGame } from "../Api";
 import "./Sidebar.css";
 
-const Sidebar = ({ username, stats }) => {
-    const { wins, losses, ratio } = stats || { wins: 0, losses: 0, ratio:0 }; // Default stats
+const Sidebar = ({ username, stats, gameState, setGameState }) => {
+
+    const { wins, losses, ratio } = stats || { wins: 0, losses: 0, ratio:0 };
+    const [isStartDisabled, setIsStartDisabled] = useState(false);
+    const [isRestartDisabled, setIsRestartDisabled] = useState(true);
+    const [timer, setTimer] = useState(0);
+
+    useEffect(() => {
+        let interval;
+        if(gameState.status === "In Progress") {
+            interval = setInterval(() => {
+                setTimer((prevTimer) => prevTimer + 1);
+            }, 1000);
+            return () => clearInterval(interval);
+        } else {
+            setTimer(0);
+        }
+        return () => clearInterval(interval);
+    }, [gameState.status]);
+
+
+
+    const formatTime = (time) => {
+        const minutes = String(Math.floor(time / 60)).padStart(2, '0');
+        const seconds = String(time % 60).padStart(2, '0');
+        return `${minutes}:${seconds}`;
+    };
+    
+    const startGame = async () => {
+        setIsStartDisabled(true);
+        setIsRestartDisabled(false);
+        try {
+            const startGameState = await startNewGame();
+            setGameState(startGameState);
+        }
+        catch (error) {
+            console.error("Failed to start new game", error);
+        }
+    }
+
+    const restartGameState = async () => {
+        setIsStartDisabled(false);
+        setIsRestartDisabled(true);
+        try {
+            const restartGameState1 = await restartGame();
+            setGameState(restartGameState1);
+            setTimer(0);
+        }
+        catch (error) {
+            console.error("Failed to restart game", error);
+        }
+    }
 
     return (
         <div className="sidebar">
@@ -13,7 +64,23 @@ const Sidebar = ({ username, stats }) => {
                 <p><strong>Losses:</strong> {losses}</p>
                 <p><strong>Ratio:</strong> {ratio}</p>
             </div>
-            <button className="start-game-btn">Start New Game</button>
+            <div className="timer">
+                <p className="timer"><strong></strong> {formatTime(timer)}</p>
+            </div>
+            <button
+                className="start-game-btn"
+                onClick={startGame}
+                disabled={isStartDisabled}
+            >
+                Start New Game
+            </button>
+            <button
+                className="restart-game-btn"
+                onClick={restartGameState}
+                disabled={isRestartDisabled}
+            >
+                Restart
+            </button>
         </div>
     );
 };

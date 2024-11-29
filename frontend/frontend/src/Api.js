@@ -2,6 +2,7 @@
 import axios from 'axios';
 
 const API_URL = "http://localhost:8080/api/chess";
+const USER_API_URL = "http://localhost:8080/users";
 
 export const makeMove = async (move) => {
     try {
@@ -31,4 +32,45 @@ export const getStatus = async () => {
         console.error("Error fetching game status:", error);
         throw error;
     }
-};
+}
+
+export const startNewGame = async () => {
+    try {
+        const response = await axios.post(`${API_URL}/start`);
+        return response.data;
+    } catch (error) {
+        console.error("Error starting new game:", error);
+        throw error;
+    }
+}
+
+export const restartGame = async () => {
+    try {
+        const response = await axios.post(`${API_URL}/restart`);
+        return response.data;
+    } catch (error) {
+        console.error("Error restarting game:", error);
+        throw error;
+    }
+}
+
+export const createUser = async (username, password) => {
+    try {
+        const response = await axios.post(`${USER_API_URL}/create`, { username, password });
+    } catch (error) {
+        console.error("Error creating user:", error);
+        throw error;
+    }
+}
+
+export const getUser = async (username, password) => {
+    try {
+        const response = await axios.post(`${USER_API_URL}/{username}`, { username});
+        return response.data;
+    } catch (error) {
+        console.error("Error creating user:", error);
+        throw error;
+    }
+}
+
+;

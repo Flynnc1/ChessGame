@@ -6,9 +6,18 @@
   <component name="ChangeListManager">
     <list default="true" id="4378216f-ef43-4634-8604-a79b3dfae973" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/ChessController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/service/StockfishService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/chess-backend/src/main/java/com/chessgame/chess_backend/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/Api.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/Api.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/App.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/App.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/frontend/frontend/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/App.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/ChessBoard.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/GameInfo.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/GameInfo.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/Login.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/Login.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/Registration.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/Registration.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/frontend/src/components/Sidebar.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/frontend/src/components/Sidebar.css" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,6 +29,7 @@
       <list>
         <option value="JavaScript File" />
         <option value="CSS File" />
+        <option value="Class" />
       </list>
     </option>
   </component>
@@ -41,10 +51,12 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.ChessControllerTests.executor": "Run",
+    "JUnit.java in chess-backend.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "FeaturesAndPolish",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/chessgame",
+    "last_opened_file_path": "D:/3rdYear/countryinfo",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -53,7 +65,31 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
-  <component name="RunManager">
+  <component name="RunManager" selected="JUnit.ChessControllerTests">
+    <configuration name="ChessControllerTests" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="chess-backend" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.chessgame.chess_backend.controller.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.chessgame.chess_backend.controller" />
+      <option name="MAIN_CLASS_NAME" value="com.chessgame.chess_backend.controller.ChessControllerTests" />
+      <option name="TEST_OBJECT" value="class" />
+      <dir value="$PROJECT_DIR$/backend/chess-backend/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="java in chess-backend" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="chess-backend" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/backend/chess-backend/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="ChessBackendApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
       <module name="chess-backend" />
       <option name="SPRING_BOOT_MAIN_CLASS" value="com.chessgame.chess_backend.ChessBackendApplication" />
@@ -61,6 +97,12 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.ChessControllerTests" />
+        <item itemvalue="JUnit.java in chess-backend" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -86,6 +128,8 @@
       <workItem from="1732480378415" duration="2361000" />
       <workItem from="1732557918773" duration="9726000" />
       <workItem from="1732643714054" duration="5709000" />
+      <workItem from="1732830700459" duration="67000" />
+      <workItem from="1732830784016" duration="15165000" />
     </task>
     <task id="LOCAL-00001" summary="feat: add sidebar">
       <option name="closed" value="true" />

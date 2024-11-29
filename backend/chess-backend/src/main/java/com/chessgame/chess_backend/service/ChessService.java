@@ -36,7 +36,6 @@ public class ChessService {
 
         if(!stockfishService.isValidMove(currentFen, move))
         {
-            System.out.println("IM HERE HELLO GUYS");
             updatedFen = currentFen;
         }
 
@@ -44,7 +43,6 @@ public class ChessService {
     }
 
     public String updateBoard(String board, String move) {
-        // TODO: Logic to update FEN
         String[] rows = board.split("/");
 
         if (move == null) {
