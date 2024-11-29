@@ -49,7 +49,7 @@ const ChessBoard = ({ gameState, setGameState }) => {
                     onPieceDrop={(source, target) => onDrop(source, target)}
                     boardWidth={600} // Adjust the board width to match the container size
                     //working on this part
-                    draggable={gameState.status === "In Progress"} // Can only drag pieces when game is in progress
+                    arePiecesDraggable={gameState.status === "In Progress"} // Can only drag pieces when game is in progress
                 />
             </div>
         </div>

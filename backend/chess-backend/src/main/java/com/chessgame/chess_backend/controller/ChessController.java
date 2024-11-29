@@ -72,6 +72,7 @@ public class ChessController {
 
         if(stockfishService.checkmateCheck()){
             System.out.println("WHITE WON");
+            gameState.setStatus("Checkmate");
             //Increment win count for player
         }
 
@@ -98,6 +99,7 @@ public class ChessController {
 
             if(stockfishService.checkmateCheck()){
                 System.out.println("BLACK WON");
+                gameState.setStatus("Checkmate");
                 //Increment loss count for player
             }
             else {

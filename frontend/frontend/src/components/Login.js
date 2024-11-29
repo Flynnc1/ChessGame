@@ -21,6 +21,22 @@ const Login = ({ onLogin }) => {
         }
     };
 
+    //const handleSubmit = async (e) => {
+    //    e.preventDefault();
+    //    try {
+    //        const user = await getUser(username);
+    //        if (username && password) {
+    //            onLogin(username, password); // Call the onLogin function passed as a prop
+    //            navigate('/game'); // Navigate to the game route
+    //        } else {
+    //            setErrorMessage('Username and password are required.'); // Set the error message
+    //        }
+    //    } catch (error) {
+    //        console.error("Error during login:", error);
+    //        setErrorMessage('Error during login. Please try again.');
+    //    }
+    //};
+
     return (
         <div className="login-container">
             <form className="login-form" onSubmit={handleSubmit}>

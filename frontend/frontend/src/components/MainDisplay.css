@@ -1,0 +1,25 @@
+.main-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center; /* Align items to the start (left) */
+    align-items: flex-start; /* Align items to the top */
+    width: 100%;
+    height: calc(100vh - 80px); /* Full viewport height minus header height */
+}
+
+.column {
+    
+    margin-right: 60px; /* Increase the space between the column and chessboard */
+    height: 100%;
+}
+
+.chessboard-container {
+    display: flex;
+    justify-content: center; /* Center the chessboard horizontally */
+    height: 100%;
+}
+
+.chessboard-wrapper {
+    margin: 0; /* Remove any margin */
+    padding: 0; /* Remove any padding */
+}

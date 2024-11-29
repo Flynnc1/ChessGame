@@ -1,8 +1,7 @@
 .sidebar {
-    position: absolute;
-    right: 12%;
-    top: 55%;
-    transform: translateY(-50%);
+    position: relative;
+    top: 0; /* Remove top positioning */
+    transform: none; /* Remove transform */
     width: 250px;
     background-color: #f4f4f4;
     box-shadow: -3px 0 5px rgba(0, 0, 0, 0.1);
@@ -12,8 +11,9 @@
 }
 
 .sidebar h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 40px;
+    margin-top: 5px;
+    margin-bottom: 20px;
 }
 
 .sidebar-content {
@@ -22,7 +22,7 @@
 
 .sidebar-content p {
     margin: 8px 0;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .timer {
@@ -41,7 +41,7 @@
     cursor: pointer;
     border-radius: 4px;
     font-size: 16px;
-    margin-bottom: 20px; 
+    margin-bottom: 20px;
 }
 
 .start-game-btn:disabled,
